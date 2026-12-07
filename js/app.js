@@ -1,15 +1,27 @@
-// Main screen: list, search, filters, add/edit form, language and theme.
+// Main screen: tabs (medications / protocols), list, search, filters, tools, language and theme.
+// What each tab contains is described in kinds.js.
 import { el, $ } from './dom.js';
 import { t, getLang, setLang, applyStrings } from './i18n.js';
+import { kinds } from './kinds.js';
 import { loadEntries, saveEntries } from './store.js';
-import { visibleEntries, collectOptions, localizeEntry, firstLetter, mergeEntries } from './entries.js';
+import { visibleEntries, collectOptions, firstLetter, mergeEntries } from './entries.js';
+import { openEditor } from './editor.js';
 import { openFlashcards } from './flashcards.js';
 import { exportEntries, readImportFile } from './transfer.js';
 import { setupInstallButton } from './install.js';
 
-let entries = loadEntries();
+const TAB_KEY = 'rxnotes.tab';
+let current = kinds[localStorage.getItem(TAB_KEY)] ? localStorage.getItem(TAB_KEY) : 'meds';
+const lists = Object.fromEntries(Object.entries(kinds).map(([id, kind]) => [id, loadEntries(kind.storageKey, kind.starters)]));
 const filters = { query: '', category: '', tag: '' };
-let editingId = null;
+
+const kind = () => kinds[current];
+
+function setEntries(next) {
+  lists[current] = next;
+  saveEntries(kind().storageKey, next);
+  render();
+}
 
 /* ---------- List ---------- */
 
@@ -23,29 +35,33 @@ function fillSelect(select, allLabel, options, selected) {
 const section = (title, text, className) => (text ? [el('h3', { className }, title), el('p', { className }, text)] : []);
 
 function entryCard(view) {
+  const { secondaryKey, sections } = kind();
   return el('details', { className: 'entry' },
     el('summary', {},
       el('span', { className: 'name' }, view.name),
-      view.brands ? el('span', { className: 'brands' }, view.brands) : '',
-      el('span', { className: 'cat' }, view.category),
+      view[secondaryKey] ? el('span', { className: 'brands' }, view[secondaryKey]) : '',
+      view.category ? el('span', { className: 'cat' }, view.category) : '',
       view.example ? el('span', { className: 'badge' }, t('example')) : ''),
-    ...section(t('use'), view.use, 'use'),
-    ...section(t('mechanism'), view.mechanism, 'mechanism'),
-    ...section(t('nursing'), view.nursing, 'nursing'),
-    ...section(t('sideEffects'), view.sideEffects, 'side-effects'),
+    ...sections.flatMap(s => section(t(s.label), view[s.key], s.className)),
     view.tags.length ? el('p', { className: 'tags' }, ...view.tags.map(tag => el('span', { className: 'tag' }, tag))) : '',
-    el('button', { type: 'button', onclick: () => openEditor(view.raw) }, t('edit')));
+    el('button', { type: 'button', onclick: () => edit(view.raw) }, t('edit')));
 }
 
 function render() {
   const lang = getLang();
+  const { labels } = kind();
+  const entries = lists[current];
   const views = visibleEntries(entries, filters, lang);
   const categories = collectOptions(entries, lang, 'category');
 
-  fillSelect($('category'), t('allCategories'), categories, filters.category);
+  document.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', button.dataset.tab === current));
+  $('disclaimer').textContent = t(labels.disclaimer);
+  $('search').placeholder = t(labels.search);
+  $('search').setAttribute('aria-label', t(labels.search));
+  fillSelect($('category'), t(labels.allCategories), categories, filters.category);
   fillSelect($('tag'), t('allTags'), collectOptions(entries, lang, 'tags'), filters.tag);
   $('category-options').replaceChildren(...categories.map(value => el('option', { value })));
-  $('count').textContent = t('count', views.length);
+  $('count').textContent = t(labels.count, views.length);
 
   // A–Z: a letter heading each time the first letter changes.
   let letter = '';
@@ -58,60 +74,36 @@ function render() {
     out.push(entryCard(view));
     return out;
   }, []);
-  $('list').replaceChildren(...(items.length ? items : [el('p', { className: 'empty' }, t('empty'))]));
+  $('list').replaceChildren(...(items.length ? items : [el('p', { className: 'empty' }, t(labels.empty))]));
 }
 
-/* ---------- Add / edit ---------- */
-
-const form = $('editor-form');
-const field = name => form.elements.namedItem(name);
-
-function openEditor(entry = null) {
-  const view = entry ? localizeEntry(entry, getLang()) : null;
-  editingId = entry ? entry.id : null;
-  ['name', 'brands', 'category', 'use', 'mechanism', 'nursing', 'sideEffects'].forEach(name => { field(name).value = view ? view[name] : ''; });
-  field('tags').value = view ? view.tags.join(', ') : '';
-  $('editor-title').textContent = t(entry ? 'editEntry' : 'newEntry');
-  $('delete').hidden = !entry;
-  $('editor').showModal();
+function edit(entry = null) {
+  openEditor(kind(), entry, {
+    onSave: saved => setEntries(entry ? lists[current].map(old => (old.id === saved.id ? saved : old)) : [...lists[current], saved]),
+    onDelete: id => setEntries(lists[current].filter(old => old.id !== id)),
+  });
 }
 
-form.addEventListener('submit', event => {
-  if (event.submitter?.value !== 'save') return;
-  // Saved in the language it was typed in; edited examples stop being "examples".
-  const entry = {
-    id: editingId ?? crypto.randomUUID(),
-    example: false,
-    name: field('name').value.trim(),
-    brands: field('brands').value.trim(),
-    category: field('category').value.trim(),
-    tags: field('tags').value.split(',').reduce((tags, tag) => { if (tag.trim()) tags.push(tag.trim()); return tags; }, []),
-    use: field('use').value.trim(),
-    mechanism: field('mechanism').value.trim(),
-    nursing: field('nursing').value.trim(),
-    sideEffects: field('sideEffects').value.trim(),
-  };
-  entries = editingId ? entries.map(old => (old.id === editingId ? entry : old)) : [...entries, entry];
-  saveEntries(entries);
-  render();
-});
+/* ---------- Tabs ---------- */
 
-$('delete').addEventListener('click', () => {
-  if (!confirm(t('confirmDelete'))) return;
-  entries = entries.filter(entry => entry.id !== editingId);
-  saveEntries(entries);
-  $('editor').close();
+function switchTab(id) {
+  current = id;
+  localStorage.setItem(TAB_KEY, id);
+  Object.assign(filters, { query: '', category: '', tag: '' });
+  $('search').value = '';
   render();
-});
+}
+
+document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => switchTab(button.dataset.tab)));
 
 /* ---------- Search, filters, tools ---------- */
 
 $('search').addEventListener('input', event => { filters.query = event.target.value; render(); });
 $('category').addEventListener('change', event => { filters.category = event.target.value; render(); });
 $('tag').addEventListener('change', event => { filters.tag = event.target.value; render(); });
-$('add').addEventListener('click', () => openEditor());
-$('study').addEventListener('click', () => openFlashcards(visibleEntries(entries, filters, getLang())));
-$('export').addEventListener('click', () => exportEntries(entries));
+$('add').addEventListener('click', () => edit());
+$('study').addEventListener('click', () => openFlashcards(kind(), visibleEntries(lists[current], filters, getLang())));
+$('export').addEventListener('click', () => exportEntries(kind(), lists[current]));
 $('import').addEventListener('click', () => $('import-file').click());
 
 $('import-file').addEventListener('change', async event => {
@@ -119,10 +111,8 @@ $('import-file').addEventListener('change', async event => {
   event.target.value = '';
   if (!file) return;
   try {
-    const incoming = await readImportFile(file);
-    entries = mergeEntries(entries, incoming);
-    saveEntries(entries);
-    render();
+    const incoming = await readImportFile(kind(), file);
+    setEntries(mergeEntries(lists[current], incoming));
     alert(t('importDone', incoming.length));
   } catch {
     alert(t('importError'));
@@ -156,7 +146,7 @@ $('theme-toggle').addEventListener('click', () =>
 
 /* ---------- Start ---------- */
 
-saveEntries(entries);
+Object.entries(kinds).forEach(([id, k]) => saveEntries(k.storageKey, lists[id]));
 refreshLanguage();
 render();
 setupInstallButton();

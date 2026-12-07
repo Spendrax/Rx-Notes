@@ -1,38 +1,36 @@
-// Saves the dictionary in the browser (localStorage), on this device only.
-import { seedEntries } from './seed/index.js';
+// Saves each tab's list in the browser (localStorage), on this device only.
 
-const KEY = 'rxnotes.entries';
-const SEEN_KEY = 'rxnotes.seenStarters'; // starter ids already offered, so deleted ones don't come back
-
-export function loadEntries() {
-  const saved = localStorage.getItem(KEY);
-  if (saved === null) return withLatestStarters([]);
+// `starters` = the tab's built-in entries (empty for protocols).
+export function loadEntries(storageKey, starters) {
+  const saved = localStorage.getItem(storageKey);
+  if (saved === null) return withLatestStarters(storageKey, [], starters);
   try {
-    return withLatestStarters(JSON.parse(saved));
+    return withLatestStarters(storageKey, JSON.parse(saved), starters);
   } catch {
     // Keep the unreadable data aside instead of overwriting it, then start fresh.
-    localStorage.setItem(`${KEY}.backup`, saved);
-    return withLatestStarters([]);
+    localStorage.setItem(`${storageKey}.backup`, saved);
+    return withLatestStarters(storageKey, [], starters);
   }
 }
 
-export function saveEntries(entries) {
-  localStorage.setItem(KEY, JSON.stringify(entries));
+export function saveEntries(storageKey, entries) {
+  localStorage.setItem(storageKey, JSON.stringify(entries));
 }
 
 // After an app update: starter entries the student never edited get the newest text,
 // and new starter entries are added. Entries the student edited or deleted are left alone.
-function withLatestStarters(entries) {
-  const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
-  const latest = new Map(seedEntries.map(entry => [entry.id, entry]));
+function withLatestStarters(storageKey, entries, starters) {
+  const seenKey = `${storageKey}.seenStarters`; // starter ids already offered, so deleted ones don't come back
+  const seen = new Set(JSON.parse(localStorage.getItem(seenKey) || '[]'));
+  const latest = new Map(starters.map(entry => [entry.id, entry]));
   const ids = new Set(entries.map(entry => entry.id));
 
   const updated = entries.map(entry => (entry.example && latest.has(entry.id) ? structuredClone(latest.get(entry.id)) : entry));
-  const added = seedEntries.reduce((out, entry) => {
+  const added = starters.reduce((out, entry) => {
     if (!seen.has(entry.id) && !ids.has(entry.id)) out.push(structuredClone(entry));
     return out;
   }, []);
 
-  localStorage.setItem(SEEN_KEY, JSON.stringify([...new Set([...seen, ...latest.keys()])]));
+  localStorage.setItem(seenKey, JSON.stringify([...new Set([...seen, ...latest.keys()])]));
   return [...updated, ...added];
 }

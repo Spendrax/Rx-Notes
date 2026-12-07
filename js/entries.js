@@ -2,8 +2,6 @@
 // A text value is either a plain string (entries the student typed)
 // or { en, fr } (the bilingual starter entries).
 
-const TEXT_FIELDS = ['name', 'brands', 'category', 'use', 'mechanism', 'nursing', 'sideEffects'];
-
 export const localize = (value, lang) =>
   value && typeof value === 'object' ? (value[lang] || value.en || value.fr || '') : (value || '');
 
@@ -12,21 +10,31 @@ const normalize = text => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g
 
 export const firstLetter = name => normalize(name).charAt(0).toUpperCase();
 
+const NOT_TEXT = ['id', 'example', 'tags'];
+
+// The entry in one language: every text field becomes a plain string (works for both tabs).
 export function localizeEntry(entry, lang) {
+  const texts = Object.entries(entry).reduce((out, [key, value]) => {
+    if (!NOT_TEXT.includes(key)) out[key] = localize(value, lang);
+    return out;
+  }, {});
   return {
+    ...texts,
+    name: texts.name || '',
+    category: texts.category || '',
     id: entry.id,
     example: entry.example === true,
-    name: localize(entry.name, lang),
-    brands: localize(entry.brands, lang),
-    category: localize(entry.category, lang),
-    use: localize(entry.use, lang),
-    mechanism: localize(entry.mechanism, lang),
-    nursing: localize(entry.nursing, lang),
-    sideEffects: localize(entry.sideEffects, lang),
     tags: (entry.tags || []).map(tag => localize(tag, lang)),
     raw: entry,
   };
 }
+
+// Everything searchable in a localized entry, as one lowercase, accent-free string.
+const searchText = view =>
+  normalize(Object.entries(view).reduce((out, [key, value]) => {
+    if (typeof value === 'string' && key !== 'id') out.push(value);
+    return out;
+  }, view.tags.slice()).join(' '));
 
 // Entries that match the search and filters, in the current language, sorted A–Z.
 export function visibleEntries(entries, { query = '', category = '', tag = '' }, lang) {
@@ -34,8 +42,7 @@ export function visibleEntries(entries, { query = '', category = '', tag = '' },
   return entries
     .reduce((out, entry) => {
       const view = localizeEntry(entry, lang);
-      const text = normalize([view.name, view.brands, view.category, view.use, view.mechanism, view.nursing, view.sideEffects, ...view.tags].join(' '));
-      const matches = (!q || text.includes(q))
+      const matches = (!q || searchText(view).includes(q))
         && (!category || view.category === category)
         && (!tag || view.tags.includes(tag));
       if (matches) out.push(view);
@@ -63,7 +70,8 @@ function cleanText(value) {
   return '';
 }
 
-export function cleanImport(data, makeId) {
+// `fields` = the text fields allowed for this tab (see textFields in kinds.js).
+export function cleanImport(data, makeId, fields) {
   if (!Array.isArray(data)) throw new Error('not a list');
   return data.reduce((out, item) => {
     if (!item || typeof item !== 'object') return out;
@@ -74,7 +82,7 @@ export function cleanImport(data, makeId) {
         ? item.tags.reduce((tags, tag) => { const clean = cleanText(tag); if (localize(clean, 'en')) tags.push(clean); return tags; }, [])
         : [],
     };
-    TEXT_FIELDS.forEach(field => { entry[field] = cleanText(item[field]); });
+    fields.forEach(field => { entry[field] = cleanText(item[field]); });
     if (localize(entry.name, 'en')) out.push(entry);
     return out;
   }, []);

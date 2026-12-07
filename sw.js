@@ -1,9 +1,9 @@
 // Offline support: always try the network first (so updates show up right away),
 // and fall back to the saved copy when there is no connection.
-const CACHE = 'rxnotes-v2';
+const CACHE = 'rxnotes-v3';
 const FILES = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'css/styles.css',
-  'js/app.js', 'js/dom.js', 'js/entries.js', 'js/flashcards.js', 'js/i18n.js',
+  'js/app.js', 'js/dom.js', 'js/kinds.js', 'js/editor.js', 'js/entries.js', 'js/flashcards.js', 'js/i18n.js',
   'js/store.js', 'js/transfer.js', 'js/install.js',
   'js/seed/index.js', 'js/seed/helpers.js', 'js/seed/brand-names.js', 'js/seed/analgesics.js',
   'js/seed/anticoagulants.js', 'js/seed/diabetes.js', 'js/seed/cardiovascular.js', 'js/seed/anti-infectives.js',

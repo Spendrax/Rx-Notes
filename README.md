@@ -2,11 +2,12 @@
 
 Rx Notes is a small bilingual (English / French) study app for nursing students. Look up medications and notes fast, organize them, and study them with flashcards.
 
-> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 256 starter medications are marked “Example – verify” and have no doses on purpose.
+> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 257 starter medications are marked “Example – verify” and have no doses on purpose.
 
 ## Features
 
-- **256 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
+- **Two tabs: Medications and Protocols.** The Protocols tab is for facility protocols (*protocoles d’établissement*, e.g. Hôpital régional de Saint-Jérôme, Hôpital de Saint-Eustache): protocol name, number and version date, facility, indications, contraindications, preparation and equipment, steps, monitoring, complications. It starts empty because these protocols are internal documents: each student enters the ones from their own facility. Filter by facility, search every field, study with flashcards, export/import to share with classmates.
+- **257 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
 - **Handwritten study-note look**: black grid paper, pink highlights, yellow key notes, red side effects (light version too)
 
 - **Search bar**: instant, ignores accents (`heparine` finds *Héparine*) and finds brand names (`lasix` finds *Furosemide*)
@@ -42,7 +43,9 @@ npm test           # checks search, filters, import and merge
 | `index.html` | Page layout and the two pop-ups (edit form, flashcards) |
 | `css/styles.css` | Look (colours of each section, grid paper), light and dark themes |
 | `fonts/` | Patrick Hand handwritten font (free, SIL Open Font License), stored in the app so it works offline |
-| `js/app.js` | Main screen: list, search, filters, add/edit, language, theme |
+| `js/kinds.js` | Describes the two tabs (Medications, Protocols): their fields, labels and colours. Add a field here and the list, form and flashcards follow |
+| `js/app.js` | Main screen: tabs, list, search, filters, tools, language, theme |
+| `js/editor.js` | Add / edit form, built from the current tab’s fields |
 | `js/entries.js` | Data logic: search, filters, import checking, merging (no screen code) |
 | `js/seed/` | The starter medications: one file per drug class, plus `brand-names.js` (all brand names in one list) and `index.js` (puts them together) |
 | `js/store.js` | Saving in the browser; after an update, adds new starter medications without bringing back deleted ones |

@@ -20,11 +20,16 @@
     </div>
   </header>
 
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="meds" data-i18n="tabMeds"></button>
+    <button type="button" role="tab" data-tab="protocols" data-i18n="tabProtocols"></button>
+  </nav>
+
   <main>
-    <p class="disclaimer" data-i18n="disclaimer"></p>
+    <p id="disclaimer" class="disclaimer"></p>
 
     <div class="toolbar">
-      <input id="search" type="search" data-i18n-placeholder="search" data-i18n-label="search" autocomplete="off">
+      <input id="search" type="search" autocomplete="off">
       <select id="category" data-i18n-label="category"></select>
       <select id="tag" data-i18n-label="tags"></select>
     </div>
@@ -45,15 +50,8 @@
   <dialog id="editor">
     <form id="editor-form" method="dialog">
       <h2 id="editor-title"></h2>
-      <label><span data-i18n="name"></span><input name="name" required></label>
-      <label><span data-i18n="brands"></span><input name="brands"></label>
-      <label><span data-i18n="category"></span><input name="category" list="category-options"></label>
+      <div id="editor-fields"></div> <!-- built by editor.js from the current tab -->
       <datalist id="category-options"></datalist>
-      <label><span data-i18n="tagsHint"></span><input name="tags"></label>
-      <label><span data-i18n="use"></span><textarea name="use" rows="2"></textarea></label>
-      <label><span data-i18n="mechanism"></span><textarea name="mechanism" rows="3"></textarea></label>
-      <label><span data-i18n="nursing"></span><textarea name="nursing" rows="4"></textarea></label>
-      <label><span data-i18n="sideEffects"></span><textarea name="sideEffects" rows="2"></textarea></label>
       <div class="dialog-actions">
         <button id="delete" type="button" class="danger" data-i18n="delete"></button>
         <button value="cancel" formnovalidate data-i18n="cancel"></button>

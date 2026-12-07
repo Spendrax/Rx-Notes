@@ -28,12 +28,12 @@ test('import keeps valid entries and drops junk', () => {
     { name: '' },
     'not an object',
     { name: { en: 'Both', fr: 'Les deux' }, id: 'x1' },
-  ], () => `id${n++}`);
+  ], () => `id${n++}`, ['name', 'brands', 'category', 'use']);
   assert.equal(cleaned.length, 2);
   assert.deepEqual(cleaned[0].tags, ['a']);
   assert.equal(cleaned[0].evil, undefined);
   assert.equal(cleaned[1].id, 'x1');
-  assert.throws(() => cleanImport({ not: 'a list' }, () => 'id'));
+  assert.throws(() => cleanImport({ not: 'a list' }, () => 'id', ['name']));
 });
 
 test('merge replaces same id and appends new ones', () => {
@@ -56,4 +56,15 @@ test('every starter entry is complete in both languages, ids are unique', () => 
       texts.forEach(text => assert.ok(text, `${entry.id} is missing ${field}`));
     });
   });
+});
+
+test('protocols: search reaches every field, import keeps protocol fields only', async () => {
+  const { kinds, textFields } = await import('../js/kinds.js');
+  const protocol = { id: 'p1', name: 'Venofer IV', reference: 'PRO-12, 2025', category: 'Hôpital de Saint-Jérôme', tags: [], steps: 'Diluer dans NaCl 0,9 %' };
+  assert.deepEqual(visibleEntries([protocol], { query: 'nacl' }, 'fr').map(v => v.name), ['Venofer IV']);
+  assert.deepEqual(visibleEntries([protocol], { category: 'Hôpital de Saint-Jérôme' }, 'fr').length, 1);
+  const [cleaned] = cleanImport([{ ...protocol, hack: 'x' }], () => 'id', textFields(kinds.protocols));
+  assert.equal(cleaned.steps, 'Diluer dans NaCl 0,9 %');
+  assert.equal(cleaned.reference, 'PRO-12, 2025');
+  assert.equal(cleaned.hack, undefined);
 });
