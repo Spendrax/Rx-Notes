@@ -3,7 +3,7 @@
 const CACHE = 'rxnotes-v1';
 const FILES = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'css/styles.css',
-  'js/app.js', 'js/dom.js', 'js/entries.js', 'js/flashcards.js', 'js/i18n.js',
+  'js/app.js', 'js/dom.js', 'js/entries.js', 'js/flashcards.js', 'js/i18n.js', 'js/install.js',
   'js/seed.js', 'js/store.js', 'js/transfer.js',
 ];
 

@@ -5,6 +5,7 @@ import { loadEntries, saveEntries } from './store.js';
 import { visibleEntries, collectOptions, localizeEntry, firstLetter, mergeEntries } from './entries.js';
 import { openFlashcards } from './flashcards.js';
 import { exportEntries, readImportFile } from './transfer.js';
+import { setupInstallButton } from './install.js';
 
 let entries = loadEntries();
 const filters = { query: '', category: '', tag: '' };
@@ -153,6 +154,7 @@ $('theme-toggle').addEventListener('click', () =>
 saveEntries(entries);
 refreshLanguage();
 render();
+setupInstallButton();
 
 // Offline support (needs https, e.g. GitHub Pages, or localhost).
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

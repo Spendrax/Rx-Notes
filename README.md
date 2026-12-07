@@ -12,7 +12,7 @@ Rx Notes is a small bilingual (English / French) study app for nursing students.
 - **Flashcards** for whatever is shown (search + filters apply): “Got it” or “Study again”
 - **Export / import** a `.json` file to share a list with classmates (imports are checked; same entries get updated, not duplicated)
 - **English / French** toggle, **dark mode**
-- **Works offline** and can be added to the phone’s home screen
+- **Works offline**, with an **Install** button to add it to the phone or computer like an app (on iPhone/iPad, the button shows the Safari steps)
 
 Data is saved in the browser on each device (localStorage). Nothing is sent to a server. Use Export to back it up or move it to another device.
 
@@ -44,6 +44,7 @@ npm test           # checks search, filters, import and merge
 | `js/store.js` | Saving in the browser |
 | `js/flashcards.js` | Flashcard mode |
 | `js/transfer.js` | Export / import files |
+| `js/install.js` | The Install button |
 | `js/i18n.js` | All interface text in English and French |
 | `js/dom.js` | Tiny helper to build page elements safely |
 | `sw.js`, `manifest.json`, `icon.svg` | Offline support and home-screen install |
