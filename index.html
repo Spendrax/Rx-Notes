@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rx Notes</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-i18n="appTitle">Rx Notes</h1>
+    <div class="actions">
+      <button id="lang-toggle" type="button">FR</button>
+      <button id="theme-toggle" type="button" data-i18n-label="toggleTheme">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="disclaimer" data-i18n="disclaimer"></p>
+
+    <div class="toolbar">
+      <input id="search" type="search" data-i18n-placeholder="search" data-i18n-label="search" autocomplete="off">
+      <select id="category" data-i18n-label="category"></select>
+      <select id="tag" data-i18n-label="tags"></select>
+    </div>
+
+    <div class="toolbar">
+      <button id="add" type="button" class="primary" data-i18n="add"></button>
+      <button id="study" type="button" data-i18n="flashcards"></button>
+      <button id="export" type="button" data-i18n="export"></button>
+      <button id="import" type="button" data-i18n="import"></button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+
+    <p id="count" class="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </main>
+
+  <!-- Add / edit an entry -->
+  <dialog id="editor">
+    <form id="editor-form" method="dialog">
+      <h2 id="editor-title"></h2>
+      <label><span data-i18n="name"></span><input name="name" required></label>
+      <label><span data-i18n="category"></span><input name="category" list="category-options"></label>
+      <datalist id="category-options"></datalist>
+      <label><span data-i18n="tagsHint"></span><input name="tags"></label>
+      <label><span data-i18n="use"></span><textarea name="use" rows="2"></textarea></label>
+      <label><span data-i18n="nursing"></span><textarea name="nursing" rows="4"></textarea></label>
+      <label><span data-i18n="sideEffects"></span><textarea name="sideEffects" rows="2"></textarea></label>
+      <div class="dialog-actions">
+        <button id="delete" type="button" class="danger" data-i18n="delete"></button>
+        <button value="cancel" formnovalidate data-i18n="cancel"></button>
+        <button value="save" class="primary" data-i18n="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Flashcards -->
+  <dialog id="cards">
+    <p id="card-progress" class="count"></p>
+    <div id="card-body" class="flashcard"></div>
+    <div class="dialog-actions">
+      <button id="reveal" type="button" class="primary" data-i18n="showAnswer"></button>
+      <button id="again" type="button" data-i18n="again"></button>
+      <button id="got-it" type="button" class="primary" data-i18n="gotIt"></button>
+      <button id="close-cards" type="button" data-i18n="close"></button>
+    </div>
+  </dialog>
+</body>
+</html>
