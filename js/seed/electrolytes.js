@@ -50,4 +50,22 @@ export default [
     ['Resin that swaps sodium for potassium in the gut; the potassium leaves in the stool.', 'Résine qui échange le sodium contre le potassium dans l’intestin; le potassium est éliminé dans les selles.'],
     ['Works slowly (hours). Monitor potassium, sodium and bowel movements. Separate other oral medications.', 'Agit lentement (heures). Surveiller le potassium, le sodium et les selles. Espacer les autres médicaments oraux.'],
     ['Constipation, nausea, low potassium, fluid retention.', 'Constipation, nausées, hypokaliémie, rétention d’eau.']),
+
+  drug('dextrose-5', ['Dextrose 5% in water (D5W)', 'Dextrose 5 % (D5W)'], cat.electrolytes, [tag.labs],
+    ['Provide free water; carry some IV medications; prevent low glucose.', 'Fournir de l’eau libre; véhiculer certains médicaments IV; prévenir l’hypoglycémie.'],
+    ['Isotonic in the bag, but the sugar is used quickly, leaving plain water that moves into the cells.', 'Isotonique dans le sac, mais le sucre est vite utilisé, ce qui laisse de l’eau libre qui entre dans les cellules.'],
+    ['Not for replacing blood volume. Watch sodium (can drop) and glucose. Caution with brain injury (cell swelling).', 'Pas pour remplacer le volume sanguin. Surveiller le sodium (peut baisser) et la glycémie. Prudence en cas d’atteinte cérébrale (œdème cellulaire).'],
+    ['Low sodium, high glucose, fluid overload.', 'Hyponatrémie, hyperglycémie, surcharge liquidienne.']),
+
+  drug('sodium-chloride-3', ['Sodium chloride 3% (hypertonic saline)', 'Chlorure de sodium 3 % (salin hypertonique)'], cat.electrolytes, [tag.highAlert, tag.labs],
+    ['Severe low sodium with symptoms; brain swelling.', 'Hyponatrémie sévère symptomatique; œdème cérébral.'],
+    ['Hypertonic fluid: pulls water out of swollen cells (including brain cells) into the blood.', 'Soluté hypertonique : attire l’eau hors des cellules enflées (incluant les cellules du cerveau) vers le sang.'],
+    ['By pump, often with frequent sodium checks. Sodium must not rise too fast (risk of permanent brain damage). Watch for fluid overload.', 'Par pompe, avec des contrôles fréquents du sodium. Le sodium ne doit pas monter trop vite (risque d’atteinte cérébrale permanente). Surveiller la surcharge liquidienne.'],
+    ['Fluid overload, sodium rising too fast, vein irritation.', 'Surcharge liquidienne, hausse trop rapide du sodium, irritation veineuse.']),
+
+  drug('albumin', ['Albumin', 'Albumine'], cat.electrolytes, [tag.vitals],
+    ['Low blood volume, burns, large paracentesis, low albumin with fluid problems.', 'Hypovolémie, brûlures, paracentèse importante, albumine basse avec troubles liquidiens.'],
+    ['Protein that holds fluid inside the blood vessels (oncotic pressure).', 'Protéine qui retient le liquide dans les vaisseaux (pression oncotique).'],
+    ['Made from donated blood: follow blood product procedures. Watch for fluid overload.', 'Fabriquée à partir de sang donné : suivre les procédures des produits sanguins. Surveiller la surcharge liquidienne.'],
+    ['Fluid overload, allergic reaction (rare).', 'Surcharge liquidienne, réaction allergique (rare).']),
 ];

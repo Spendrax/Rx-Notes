@@ -85,4 +85,52 @@ export default [
     ['Lets water and fat mix into the stool so it is softer.', 'Permet à l’eau et aux graisses de pénétrer dans les selles, qui deviennent plus molles.'],
     ['Weak effect alone; often not enough for opioid constipation. Encourage fluids.', 'Effet faible seul; souvent insuffisant pour la constipation due aux opioïdes. Encourager l’hydratation.'],
     ['Rarely cramps.', 'Rarement des crampes.']),
+
+  drug('esomeprazole', ['Esomeprazole', 'Ésoméprazole'], cat.gi, [],
+    ['GERD, ulcers, ulcer prevention, upper GI bleeding (IV).', 'RGO, ulcères, prévention des ulcères, saignement digestif haut (IV).'],
+    ['Proton pump inhibitor: switches off the acid pumps in the stomach.', 'Inhibiteur de la pompe à protons : désactive les pompes à acide de l’estomac.'],
+    ['Give before a meal. Don’t crush (capsule granules can be mixed in applesauce). Long-term: C. difficile, low magnesium.', 'Donner avant un repas. Ne pas écraser (les granules peuvent être mêlés à de la compote). Usage prolongé : C. difficile, hypomagnésémie.'],
+    ['Headache, diarrhea.', 'Céphalées, diarrhée.']),
+
+  drug('misoprostol', ['Misoprostol', 'Misoprostol'], cat.gi, [],
+    ['Protect the stomach with NSAIDs; also used in obstetrics (labour, postpartum bleeding, pregnancy loss).', 'Protéger l’estomac avec les AINS; aussi en obstétrique (travail, hémorragie post-partum, perte de grossesse).'],
+    ['Prostaglandin E1: protects the stomach lining and lowers acid; also makes the uterus contract.', 'Prostaglandine E1 : protège la paroi de l’estomac et diminue l’acidité; fait aussi contracter l’utérus.'],
+    ['Can end a pregnancy: not for stomach protection in pregnancy; use reliable birth control. Give with food.', 'Peut interrompre une grossesse : pas pour la protection gastrique en grossesse; contraception fiable. Donner avec de la nourriture.'],
+    ['Diarrhea, cramps, uterine bleeding.', 'Diarrhée, crampes, saignements utérins.']),
+
+  drug('octreotide', ['Octreotide', 'Octréotide'], cat.gi, [tag.labs],
+    ['Bleeding varices in the esophagus; hormone-secreting tumours; acromegaly.', 'Varices œsophagiennes qui saignent; tumeurs sécrétant des hormones; acromégalie.'],
+    ['Copies somatostatin: lowers blood flow to the gut organs and blocks the release of several hormones.', 'Imite la somatostatine : diminue le débit sanguin vers les organes digestifs et bloque la libération de plusieurs hormones.'],
+    ['Monitor blood glucose (can go up or down). Varices: continuous IV infusion.', 'Surveiller la glycémie (peut monter ou baisser). Varices : perfusion IV continue.'],
+    ['Nausea, abdominal pain, glucose changes, gallstones (long use).', 'Nausées, douleur abdominale, variations de la glycémie, calculs biliaires (usage prolongé).']),
+
+  drug('magnesium-hydroxide', ['Magnesium hydroxide (milk of magnesia)', 'Hydroxyde de magnésium (lait de magnésie)'], cat.gi, [],
+    ['Constipation; heartburn.', 'Constipation; brûlures d’estomac.'],
+    ['Osmotic laxative (pulls water into the bowel); also neutralizes stomach acid.', 'Laxatif osmotique (attire l’eau dans l’intestin); neutralise aussi l’acide gastrique.'],
+    ['Avoid in kidney failure (magnesium builds up). Separate from other medications.', 'Éviter en insuffisance rénale (le magnésium s’accumule). Espacer des autres médicaments.'],
+    ['Diarrhea, cramps; high magnesium in kidney failure.', 'Diarrhée, crampes; hypermagnésémie en insuffisance rénale.']),
+
+  drug('calcium-carbonate', ['Calcium carbonate', 'Carbonate de calcium'], cat.gi, [],
+    ['Heartburn; calcium supplement.', 'Brûlures d’estomac; supplément de calcium.'],
+    ['Neutralizes stomach acid; also provides calcium.', 'Neutralise l’acide gastrique; fournit aussi du calcium.'],
+    ['Separate from iron, thyroid pills and some antibiotics by 2–4 hours. Take with food as a supplement.', 'Espacer de 2 à 4 heures du fer, des hormones thyroïdiennes et de certains antibiotiques. Prendre avec de la nourriture comme supplément.'],
+    ['Constipation, gas, high calcium with large amounts.', 'Constipation, gaz, hypercalcémie à fortes quantités.']),
+
+  drug('mesalamine', ['Mesalamine (5-ASA)', 'Mésalamine (5-ASA)'], cat.gi, [tag.labs],
+    ['Ulcerative colitis.', 'Colite ulcéreuse.'],
+    ['Calms inflammation directly in the lining of the bowel.', 'Calme l’inflammation directement dans la paroi de l’intestin.'],
+    ['Swallow tablets whole. Comes as pills, enemas or suppositories. Monitor kidney function.', 'Avaler les comprimés entiers. Existe en comprimés, lavements ou suppositoires. Surveiller la fonction rénale.'],
+    ['Headache, nausea, abdominal pain; rarely kidney injury.', 'Céphalées, nausées, douleur abdominale; rarement atteinte rénale.']),
+
+  drug('domperidone', ['Domperidone', 'Dompéridone'], cat.gi, [],
+    ['Nausea, slow stomach emptying.', 'Nausées, vidange gastrique lente.'],
+    ['Blocks dopamine outside the brain: speeds stomach emptying and reduces nausea, with few movement side effects.', 'Bloque la dopamine hors du cerveau : accélère la vidange gastrique et réduit les nausées, avec peu d’effets sur le mouvement.'],
+    ['QT prolongation: lowest dose, shortest time; caution with other QT drugs.', 'Allongement du QT : plus faible dose, durée la plus courte; prudence avec d’autres médicaments qui allongent le QT.'],
+    ['Dry mouth, headache, QT prolongation, breast milk production.', 'Bouche sèche, céphalées, allongement du QT, production de lait.']),
+
+  drug('scopolamine', ['Scopolamine (patch)', 'Scopolamine (timbre)'], cat.gi, [tag.fallRisk],
+    ['Motion sickness; drying secretions at end of life.', 'Mal des transports; assèchement des sécrétions en fin de vie.'],
+    ['Anticholinergic: blocks acetylcholine in the inner ear and vomiting centre.', 'Anticholinergique : bloque l’acétylcholine dans l’oreille interne et le centre du vomissement.'],
+    ['Patch behind the ear about 4 hours before travel. Wash hands after (touching the eye dilates the pupil). Confusion in older adults.', 'Timbre derrière l’oreille environ 4 heures avant le départ. Se laver les mains (toucher l’œil dilate la pupille). Confusion chez la personne âgée.'],
+    ['Dry mouth, drowsiness, blurred vision, confusion.', 'Bouche sèche, somnolence, vision floue, confusion.']),
 ];

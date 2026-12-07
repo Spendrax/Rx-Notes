@@ -52,4 +52,36 @@ export default [
     ['Synthetic antidiuretic hormone (ADH): makes the kidneys keep water.', 'Hormone antidiurétique (ADH) synthétique : fait retenir l’eau par les reins.'],
     ['Limit fluids as instructed. Monitor sodium (risk of low sodium) and daily weight.', 'Limiter les liquides selon les consignes. Surveiller le sodium (risque d’hyponatrémie) et le poids quotidien.'],
     ['Low sodium, headache, water retention.', 'Hyponatrémie, céphalées, rétention d’eau.']),
+
+  drug('estradiol', ['Estradiol', 'Estradiol'], cat.hormones, [],
+    ['Menopause symptoms; vaginal dryness (local forms).', 'Symptômes de la ménopause; sécheresse vaginale (formes locales).'],
+    ['Estrogen: replaces the hormone the ovaries make less of after menopause.', 'Œstrogène : remplace l’hormone que les ovaires produisent moins après la ménopause.'],
+    ['With a uterus, a progestin is added (protects the uterine lining). Report leg pain or swelling, chest pain or sudden headache (clots). Smoking raises the risk.',
+      'Si l’utérus est présent, un progestatif est ajouté (protège l’endomètre). Signaler une douleur ou enflure à la jambe, une douleur thoracique ou un mal de tête soudain (caillots). Le tabac augmente le risque.'],
+    ['Breast tenderness, bleeding, nausea; blood clots, stroke (rare).', 'Seins sensibles, saignements, nausées; caillots, AVC (rares).']),
+
+  drug('medroxyprogesterone', ['Medroxyprogesterone (injection)', 'Médroxyprogestérone (injection)'], cat.hormones, [],
+    ['Birth control (injection every 12–13 weeks).', 'Contraception (injection toutes les 12 à 13 semaines).'],
+    ['Progestin: stops ovulation and thickens cervical mucus.', 'Progestatif : bloque l’ovulation et épaissit la glaire cervicale.'],
+    ['Deep IM. Long use can reduce bone density: calcium, vitamin D, exercise. Fertility can take months to return.', 'IM profonde. L’usage prolongé peut diminuer la densité osseuse : calcium, vitamine D, exercice. La fertilité peut prendre des mois à revenir.'],
+    ['Irregular bleeding, weight gain, bone loss.', 'Saignements irréguliers, prise de poids, perte osseuse.']),
+
+  drug('combined-pill', ['Ethinyl estradiol-levonorgestrel (birth control pill)', 'Éthinylestradiol-lévonorgestrel (pilule contraceptive)'], cat.hormones, [],
+    ['Birth control; period regulation.', 'Contraception; régulation des menstruations.'],
+    ['Estrogen + progestin: stop ovulation and thicken cervical mucus.', 'Œstrogène + progestatif : bloquent l’ovulation et épaississent la glaire cervicale.'],
+    ['Same time each day; teach what to do after a missed pill. Warning signs of clots (ACHES): abdominal pain, chest pain, headache, eye problems, severe leg pain. Smokers over 35: not recommended.',
+      'À la même heure chaque jour; enseigner quoi faire en cas d’oubli. Signes d’alerte de caillot (ACHES) : douleur abdominale, thoracique, céphalée, troubles visuels, douleur sévère à la jambe. Fumeuses de plus de 35 ans : déconseillé.'],
+    ['Spotting, nausea, breast tenderness; blood clots (rare).', 'Saignements légers, nausées, seins sensibles; caillots (rares).']),
+
+  drug('testosterone', ['Testosterone', 'Testostérone'], cat.hormones, [tag.labs],
+    ['Low testosterone; gender-affirming hormone therapy.', 'Testostérone basse; hormonothérapie d’affirmation de genre.'],
+    ['Replaces the male sex hormone (androgen).', 'Remplace l’hormone sexuelle masculine (androgène).'],
+    ['Gel: wash hands, cover the area (can pass to others by skin contact). Monitor hematocrit and lipids; PSA as ordered.', 'Gel : se laver les mains, couvrir la région (peut se transmettre par contact cutané). Surveiller l’hématocrite et les lipides; APS selon l’ordonnance.'],
+    ['Acne, high red blood cell count, mood changes, fluid retention.', 'Acné, polyglobulie, changements d’humeur, rétention d’eau.']),
+
+  drug('propylthiouracil', ['Propylthiouracil (PTU)', 'Propylthiouracile (PTU)'], cat.hormones, [tag.labs],
+    ['Hyperthyroidism (often first trimester of pregnancy, thyroid storm).', 'Hyperthyroïdie (souvent au 1er trimestre de grossesse, crise thyréotoxique).'],
+    ['Blocks the thyroid from making hormone and blocks T4 from turning into the active T3.', 'Empêche la thyroïde de fabriquer l’hormone et bloque la transformation de la T4 en T3 active.'],
+    ['Report sore throat or fever (low white cells) and signs of liver injury right away.', 'Signaler immédiatement un mal de gorge ou de la fièvre (baisse des globules blancs) et les signes d’atteinte hépatique.'],
+    ['Rash, liver injury, agranulocytosis (rare).', 'Éruption cutanée, atteinte hépatique, agranulocytose (rare).']),
 ];

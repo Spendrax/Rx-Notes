@@ -58,4 +58,28 @@ export default [
     ['Traps (adsorbs) many drugs and toxins in the gut so they are not absorbed.', 'Piège (adsorbe) plusieurs médicaments et toxines dans l’intestin pour qu’ils ne soient pas absorbés.'],
     ['Best within about 1 hour. Only if the airway is protected. Does not work for alcohol, iron, lithium or corrosives.', 'Plus efficace dans l’heure environ. Seulement si les voies respiratoires sont protégées. Inefficace pour l’alcool, le fer, le lithium et les corrosifs.'],
     ['Black stools, vomiting, constipation, aspiration risk.', 'Selles noires, vomissements, constipation, risque d’aspiration.']),
+
+  drug('dopamine', ['Dopamine', 'Dopamine'], cat.emergency, [tag.highAlert, tag.vitals],
+    ['Shock with low blood pressure; symptomatic slow heart rate.', 'Choc avec hypotension; bradycardie symptomatique.'],
+    ['Effect depends on the dose: stimulates beta-1 receptors (stronger heartbeat) and, at higher doses, alpha receptors (tighter vessels).', 'L’effet dépend de la dose : stimule les récepteurs bêta-1 (cœur plus fort) et, à doses plus élevées, les récepteurs alpha (vaisseaux resserrés).'],
+    ['By pump, ideally in a central line; continuous monitoring. Check the IV site often (tissue damage if it leaks).', 'Par pompe, idéalement par voie centrale; monitorage continu. Vérifier souvent le site IV (lésions en cas de fuite).'],
+    ['Fast heart rate, arrhythmias, tissue damage if it leaks.', 'Tachycardie, arythmies, lésions en cas de fuite.']),
+
+  drug('vasopressin', ['Vasopressin', 'Vasopressine'], cat.emergency, [tag.highAlert, tag.vitals],
+    ['Septic shock (added to norepinephrine); diabetes insipidus.', 'Choc septique (en ajout à la norépinéphrine); diabète insipide.'],
+    ['Antidiuretic hormone: at shock doses it tightens blood vessels (V1 receptors); it also makes the kidneys keep water.', 'Hormone antidiurétique : aux doses de choc, elle resserre les vaisseaux (récepteurs V1); fait aussi retenir l’eau par les reins.'],
+    ['By pump with continuous monitoring. Monitor sodium and urine output.', 'Par pompe avec monitorage continu. Surveiller le sodium et la diurèse.'],
+    ['Poor circulation to fingers and gut, low sodium, arrhythmias.', 'Mauvaise circulation aux doigts et à l’intestin, hyponatrémie, arythmies.']),
+
+  drug('idarucizumab', ['Idarucizumab', 'Idarucizumab'], cat.emergency, [],
+    ['Reverse dabigatran for urgent surgery or life-threatening bleeding.', 'Renverser le dabigatran pour une chirurgie urgente ou un saignement grave.'],
+    ['Antibody fragment that grabs dabigatran and neutralizes it within minutes.', 'Fragment d’anticorps qui capte le dabigatran et le neutralise en quelques minutes.'],
+    ['Given IV. Restart anticoagulation when safe (clot risk returns).', 'Donné IV. Reprendre l’anticoagulation quand c’est sécuritaire (le risque de caillot revient).'],
+    ['Headache, clot risk after reversal.', 'Céphalées, risque de caillot après le renversement.']),
+
+  drug('digoxin-immune-fab', ['Digoxin immune fab', 'Fragments d’anticorps antidigoxine'], cat.emergency, [tag.labs],
+    ['Severe digoxin toxicity.', 'Toxicité grave à la digoxine.'],
+    ['Antibody fragments that bind digoxin so it can no longer act on the heart.', 'Fragments d’anticorps qui se lient à la digoxine pour qu’elle n’agisse plus sur le cœur.'],
+    ['Cardiac monitoring. Potassium can drop quickly: monitor. Digoxin blood levels are unreliable after it is given.', 'Monitorage cardiaque. Le potassium peut chuter rapidement : surveiller. Les taux de digoxine ne sont plus fiables après l’administration.'],
+    ['Low potassium, return of heart failure or fast atrial fibrillation.', 'Hypokaliémie, retour de l’insuffisance cardiaque ou de la fibrillation auriculaire rapide.']),
 ];

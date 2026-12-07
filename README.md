@@ -2,11 +2,11 @@
 
 Rx Notes is a small bilingual (English / French) study app for nursing students. Look up medications and notes fast, organize them, and study them with flashcards.
 
-> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 171 starter medications are marked “Example – verify” and have no doses on purpose.
+> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 256 starter medications are marked “Example – verify” and have no doses on purpose.
 
 ## Features
 
-- **171 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
+- **256 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
 - **Handwritten study-note look**: black grid paper, pink highlights, yellow key notes, red side effects (light version too)
 
 - **Search bar**: instant, ignores accents (`heparine` finds *Héparine*) and finds brand names (`lasix` finds *Furosemide*)

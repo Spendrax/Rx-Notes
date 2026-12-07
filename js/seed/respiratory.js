@@ -44,4 +44,28 @@ export default [
     ['Inhaled corticosteroid + long-acting beta-2 agonist (keeps airways open about 12 hours).', 'Corticostéroïde inhalé + bêta-2 agoniste à longue action (garde les bronches ouvertes environ 12 heures).'],
     ['Not a rescue inhaler (slow start). Rinse mouth and spit after use.', 'Pas une pompe de secours (début lent). Rincer la bouche et cracher après usage.'],
     ['Thrush, hoarse voice, headache.', 'Muguet, voix rauque, céphalées.']),
+
+  drug('budesonide-inhaled', ['Budesonide (inhaled or nebulized)', 'Budésonide (inhalé ou nébulisé)'], cat.respiratory, [],
+    ['Asthma control, including young children (nebulizer).', 'Contrôle de l’asthme, incluant les jeunes enfants (nébuliseur).'],
+    ['Inhaled corticosteroid: calms airway inflammation over days to weeks.', 'Corticostéroïde inhalé : calme l’inflammation des voies respiratoires en quelques jours à semaines.'],
+    ['Not for an attack. Rinse mouth after; wipe the face after a nebulizer mask.', 'Pas pour une crise. Rincer la bouche après; essuyer le visage après un masque de nébulisation.'],
+    ['Thrush, hoarse voice.', 'Muguet, voix rauque.']),
+
+  drug('umeclidinium-vilanterol', ['Umeclidinium-vilanterol', 'Uméclidinium-vilantérol'], cat.respiratory, [],
+    ['COPD maintenance (once a day).', 'Traitement d’entretien de la MPOC (une fois par jour).'],
+    ['Long-acting anticholinergic + long-acting beta-2 agonist: two ways to keep the airways open for 24 hours.', 'Anticholinergique à longue action + bêta-2 agoniste à longue action : deux façons de garder les bronches ouvertes 24 heures.'],
+    ['Not a rescue inhaler. Not for asthma alone. Teach inhaler technique.', 'Pas une pompe de secours. Pas pour l’asthme seul. Enseigner la technique d’inhalation.'],
+    ['Dry mouth, cough, urinary retention, fast heart rate.', 'Bouche sèche, toux, rétention urinaire, tachycardie.']),
+
+  drug('dextromethorphan', ['Dextromethorphan', 'Dextrométhorphane'], cat.respiratory, [],
+    ['Dry cough.', 'Toux sèche.'],
+    ['Acts on the cough centre in the brain to raise the cough threshold.', 'Agit sur le centre de la toux dans le cerveau et augmente le seuil de la toux.'],
+    ['Serotonin syndrome risk with SSRIs and MAO inhibitors. Not for a productive cough. Can be misused at high doses.', 'Risque de syndrome sérotoninergique avec les ISRS et les IMAO. Pas pour une toux grasse. Peut être mal utilisé à fortes doses.'],
+    ['Drowsiness, dizziness, nausea.', 'Somnolence, étourdissements, nausées.']),
+
+  drug('guaifenesin', ['Guaifenesin', 'Guaifénésine'], cat.respiratory, [],
+    ['Thick mucus with a chest cold.', 'Mucus épais lors d’un rhume de poitrine.'],
+    ['Expectorant: thins mucus so it is easier to cough up.', 'Expectorant : fluidifie le mucus pour qu’il soit plus facile à expectorer.'],
+    ['Encourage fluids. Many combination cold products: check other ingredients.', 'Encourager l’hydratation. Plusieurs produits combinés contre le rhume : vérifier les autres ingrédients.'],
+    ['Nausea, dizziness (rare).', 'Nausées, étourdissements (rares).']),
 ];

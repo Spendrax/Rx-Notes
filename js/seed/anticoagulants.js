@@ -78,4 +78,22 @@ export default [
     ['Strict checklist before giving. Frequent neuro checks and vital signs; keep blood pressure under the set limit. No injections or punctures if avoidable. Watch for bleeding, especially in the brain.',
       'Liste de vérification stricte avant. Évaluations neurologiques et signes vitaux fréquents; garder la pression sous la limite prescrite. Éviter les injections et ponctions. Surveiller les saignements, surtout cérébraux.'],
     ['Bleeding (including brain bleeding), allergic reaction, angioedema.', 'Saignements (incluant cérébraux), réaction allergique, angiœdème.']),
+
+  drug('edoxaban', 'Edoxaban', cat.anticoag, [tag.highAlert],
+    ['Prevent stroke in atrial fibrillation; treat DVT and PE.', 'Prévenir l’AVC en fibrillation auriculaire; traiter la TVP et l’EP.'],
+    ['Directly blocks factor Xa.', 'Bloque directement le facteur Xa.'],
+    ['Once a day. Check kidney function. Report bleeding.', 'Une fois par jour. Vérifier la fonction rénale. Signaler les saignements.'],
+    ['Bleeding, anemia.', 'Saignements, anémie.']),
+
+  drug('fondaparinux', ['Fondaparinux', 'Fondaparinux'], cat.anticoag, [tag.highAlert],
+    ['Prevent and treat DVT and PE.', 'Prévenir et traiter la TVP et l’EP.'],
+    ['Synthetic drug that helps antithrombin block factor Xa only.', 'Médicament synthétique qui aide l’antithrombine à bloquer seulement le facteur Xa.'],
+    ['Subcut. Not for poor kidney function or very low body weight. Does not cause HIT.', 'SC. Pas si la fonction rénale est faible ou le poids très bas. Ne cause pas de TIH.'],
+    ['Bleeding, bruising.', 'Saignements, ecchymoses.']),
+
+  drug('prasugrel', ['Prasugrel', 'Prasugrel'], cat.anticoag, [],
+    ['Prevent clots after a heart attack treated with a stent (with ASA).', 'Prévenir les caillots après un infarctus traité par endoprothèse (avec l’AAS).'],
+    ['Antiplatelet: permanently blocks the P2Y12 receptor on platelets.', 'Antiplaquettaire : bloque de façon permanente le récepteur P2Y12 des plaquettes.'],
+    ['Not for people who had a stroke. Caution after age 75 or low weight. Report bleeding.', 'Pas après un AVC. Prudence après 75 ans ou si poids faible. Signaler les saignements.'],
+    ['Bleeding.', 'Saignements.']),
 ];

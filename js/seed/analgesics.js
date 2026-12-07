@@ -82,4 +82,37 @@ export default [
     ['NSAID that blocks mostly COX-2 (inflammation) and spares COX-1, so it is gentler on the stomach.', 'AINS qui bloque surtout la COX-2 (inflammation) et épargne la COX-1, donc plus doux pour l’estomac.'],
     ['Ask about sulfa allergy. Caution with heart disease (raises cardiovascular risk) and kidney disease.', 'Vérifier l’allergie aux sulfamidés. Prudence en cas de maladie cardiaque (risque cardiovasculaire) et rénale.'],
     ['Stomach upset, fluid retention, high blood pressure, kidney injury.', 'Malaises gastriques, rétention d’eau, hypertension, atteinte rénale.']),
+
+  drug('methadone', ['Methadone', 'Méthadone'], cat.analgesic, [tag.highAlert, tag.opioid, tag.antidote],
+    ['Opioid use disorder; chronic pain.', 'Trouble lié à l’usage d’opioïdes; douleur chronique.'],
+    ['Long-acting opioid on mu receptors (also blocks NMDA receptors). Prevents withdrawal and cravings for about a day.', 'Opioïde à longue action sur les récepteurs mu (bloque aussi les récepteurs NMDA). Prévient le sevrage et les envies pendant environ une journée.'],
+    ['Builds up slowly over days: watch sedation closely when starting or increasing. QT prolongation: ECG as ordered. Many interactions. Antidote: naloxone.',
+      'S’accumule lentement sur plusieurs jours : surveiller étroitement la sédation au début ou lors d’une hausse. Allongement du QT : ECG selon l’ordonnance. Nombreuses interactions. Antidote : naloxone.'],
+    ['Sedation, respiratory depression, constipation, QT prolongation, sweating.', 'Sédation, dépression respiratoire, constipation, allongement du QT, sudation.']),
+
+  drug('buprenorphine-naloxone', ['Buprenorphine-naloxone', 'Buprénorphine-naloxone'], cat.analgesic, [tag.opioid],
+    ['Opioid use disorder.', 'Trouble lié à l’usage d’opioïdes.'],
+    ['Buprenorphine is a partial opioid agonist (reduces cravings, with a ceiling on breathing depression). Naloxone does nothing under the tongue but blocks the effect if injected.',
+      'La buprénorphine est un agoniste opioïde partiel (réduit les envies, avec un plafond sur la dépression respiratoire). La naloxone ne fait rien sous la langue mais bloque l’effet si le produit est injecté.'],
+    ['Let it dissolve fully under the tongue; don’t swallow or chew. Starting too soon after other opioids can cause sudden withdrawal.', 'Laisser fondre complètement sous la langue; ne pas avaler ni mâcher. Commencer trop tôt après d’autres opioïdes peut causer un sevrage brusque.'],
+    ['Headache, constipation, nausea, sweating.', 'Céphalées, constipation, nausées, sudation.']),
+
+  drug('diclofenac', ['Diclofenac', 'Diclofénac'], cat.analgesic, [],
+    ['Arthritis and muscle pain (pills or skin gel).', 'Douleur arthritique et musculaire (comprimés ou gel cutané).'],
+    ['NSAID: blocks COX enzymes and lowers prostaglandins.', 'AINS : bloque les enzymes COX et diminue les prostaglandines.'],
+    ['Gel: apply to intact skin, wash hands after, no heat or bandage over it. Pills: with food; caution with heart, kidney or stomach disease.', 'Gel : appliquer sur une peau intacte, se laver les mains, pas de chaleur ni de pansement par-dessus. Comprimés : avec nourriture; prudence en cas de maladie cardiaque, rénale ou gastrique.'],
+    ['Stomach upset, GI bleeding, skin irritation (gel), cardiovascular risk.', 'Malaises gastriques, saignement digestif, irritation cutanée (gel), risque cardiovasculaire.']),
+
+  drug('lidocaine', ['Lidocaine', 'Lidocaïne'], cat.analgesic, [],
+    ['Local anesthesia (injection, cream, patch); some heart rhythm problems (IV).', 'Anesthésie locale (injection, crème, timbre); certaines arythmies (IV).'],
+    ['Blocks sodium channels in nerves, so pain signals cannot travel.', 'Bloque les canaux sodiques des nerfs, les signaux de douleur ne peuvent plus voyager.'],
+    ['Check if the product contains epinephrine. Signs of toxicity: numb mouth, ringing ears, confusion, seizures. Patches: on for 12 hours, off for 12.',
+      'Vérifier si le produit contient de l’épinéphrine. Signes de toxicité : bouche engourdie, acouphènes, confusion, convulsions. Timbres : 12 heures avec, 12 heures sans.'],
+    ['Numbness, skin irritation; toxicity at high doses.', 'Engourdissement, irritation cutanée; toxicité à fortes doses.']),
+
+  drug('sumatriptan', ['Sumatriptan', 'Sumatriptan'], cat.analgesic, [],
+    ['Migraine attacks.', 'Crises de migraine.'],
+    ['Triptan: activates serotonin 5-HT1B/1D receptors, narrowing swollen blood vessels in the head and blocking pain messengers.', 'Triptan : active les récepteurs de la sérotonine 5-HT1B/1D, resserre les vaisseaux dilatés de la tête et bloque les messagers de la douleur.'],
+    ['Take at the start of the headache. Not for people with heart disease or uncontrolled blood pressure. Serotonin syndrome risk with antidepressants.', 'Prendre au début du mal de tête. Pas en cas de maladie cardiaque ou d’hypertension non contrôlée. Risque de syndrome sérotoninergique avec les antidépresseurs.'],
+    ['Chest or throat tightness, tingling, flushing, dizziness.', 'Serrement de la poitrine ou de la gorge, picotements, rougeurs, étourdissements.']),
 ];

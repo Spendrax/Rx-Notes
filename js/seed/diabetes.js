@@ -85,4 +85,34 @@ export default [
     ['SGLT2 inhibitor: the kidneys release extra glucose, salt and water into the urine.', 'Inhibiteur du SGLT2 : les reins éliminent plus de glucose, de sel et d’eau dans l’urine.'],
     ['Teach genital hygiene and hydration. Usually held when sick, fasting or before surgery (ketoacidosis risk).', 'Enseigner l’hygiène génitale et l’hydratation. Habituellement suspendu en cas de maladie, de jeûne ou avant une chirurgie (risque d’acidocétose).'],
     ['Genital yeast infections, urinary infections, dehydration.', 'Infections génitales à levures, infections urinaires, déshydratation.']),
+
+  drug('glyburide', ['Glyburide', 'Glyburide'], cat.diabetes, [],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['Sulfonylurea: makes the pancreas release more insulin.', 'Sulfonylurée : fait libérer plus d’insuline par le pancréas.'],
+    ['Higher risk of long hypoglycemia than gliclazide; usually avoided in older adults and kidney disease. Give with a meal.', 'Risque d’hypoglycémie prolongée plus élevé que le gliclazide; habituellement évité chez la personne âgée et en atteinte rénale. Donner avec un repas.'],
+    ['Hypoglycemia, weight gain.', 'Hypoglycémie, prise de poids.']),
+
+  drug('pioglitazone', ['Pioglitazone', 'Pioglitazone'], cat.diabetes, [],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['Thiazolidinedione: activates PPAR-gamma, making fat, muscle and liver respond better to insulin.', 'Thiazolidinedione : active le PPAR-gamma, ce qui rend le gras, les muscles et le foie plus sensibles à l’insuline.'],
+    ['Watch for swelling, weight gain and shortness of breath (fluid retention): avoid in heart failure. Takes weeks to work.', 'Surveiller l’œdème, la prise de poids et l’essoufflement (rétention d’eau) : à éviter en insuffisance cardiaque. Prend des semaines à agir.'],
+    ['Fluid retention, weight gain, fractures.', 'Rétention d’eau, prise de poids, fractures.']),
+
+  drug('linagliptin', ['Linagliptin', 'Linagliptine'], cat.diabetes, [],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['DPP-4 inhibitor: keeps gut hormones (incretins) active longer, so more insulin after meals.', 'Inhibiteur de la DPP-4 : garde les hormones intestinales (incrétines) actives plus longtemps, plus d’insuline après les repas.'],
+    ['No dose change for kidney function. Low hypoglycemia risk alone.', 'Pas d’ajustement selon la fonction rénale. Faible risque d’hypoglycémie seule.'],
+    ['Cold symptoms; rarely pancreatitis.', 'Symptômes de rhume; rarement pancréatite.']),
+
+  drug('dulaglutide', ['Dulaglutide', 'Dulaglutide'], cat.diabetes, [],
+    ['Type 2 diabetes; cardiovascular protection.', 'Diabète de type 2; protection cardiovasculaire.'],
+    ['GLP-1 agonist: more insulin after meals, less glucagon, slower stomach emptying, less appetite.', 'Agoniste du GLP-1 : plus d’insuline après les repas, moins de glucagon, vidange gastrique plus lente, moins d’appétit.'],
+    ['Weekly subcut pen. Report severe stomach pain.', 'Stylo SC hebdomadaire. Signaler une douleur abdominale sévère.'],
+    ['Nausea, diarrhea, vomiting.', 'Nausées, diarrhée, vomissements.']),
+
+  drug('canagliflozin', ['Canagliflozin', 'Canagliflozine'], cat.diabetes, [],
+    ['Type 2 diabetes; kidney protection.', 'Diabète de type 2; protection rénale.'],
+    ['SGLT2 inhibitor: the kidneys release extra glucose, salt and water into the urine.', 'Inhibiteur du SGLT2 : les reins éliminent plus de glucose, de sel et d’eau dans l’urine.'],
+    ['Teach genital hygiene, hydration and foot checks. Hold when sick or fasting (ketoacidosis risk).', 'Enseigner l’hygiène génitale, l’hydratation et l’examen des pieds. Suspendre en cas de maladie ou de jeûne (risque d’acidocétose).'],
+    ['Genital yeast infections, urinary infections, dehydration.', 'Infections génitales à levures, infections urinaires, déshydratation.']),
 ];
