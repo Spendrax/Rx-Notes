@@ -1,0 +1,70 @@
+import { drug, cat, tag } from './helpers.js';
+
+export default [
+  drug('insulin-regular', ['Insulin regular (short-acting)', 'Insuline régulière (courte action)'], cat.diabetes, [tag.highAlert],
+    ['Lower blood glucose (diabetes, hyperglycemia, DKA by IV).', 'Abaisser la glycémie (diabète, hyperglycémie, ACD par voie IV).'],
+    ['Replaces the body’s insulin: moves glucose (and potassium) from the blood into cells and stops the liver from releasing glucose.',
+      'Remplace l’insuline du corps : fait entrer le glucose (et le potassium) du sang dans les cellules et freine la libération de glucose par le foie.'],
+    ['Check blood glucose before giving. Know the signs of hypoglycemia (sweating, shakiness, confusion). Regular insulin is the type that can be given IV.',
+      'Vérifier la glycémie avant. Connaître les signes d’hypoglycémie (sudation, tremblements, confusion). L’insuline régulière est celle qui peut être donnée IV.'],
+    ['Hypoglycemia; low potassium (IV).', 'Hypoglycémie; hypokaliémie (IV).']),
+
+  drug('insulin-lispro', ['Insulin lispro (rapid-acting)', 'Insuline lispro (action rapide)'], cat.diabetes, [tag.highAlert],
+    ['Mealtime insulin for diabetes.', 'Insuline des repas pour le diabète.'],
+    ['Rapid-acting insulin: starts working within about 15 minutes, moving glucose into cells.', 'Insuline à action rapide : agit en environ 15 minutes en faisant entrer le glucose dans les cellules.'],
+    ['Give right before or with the meal; make sure the meal is there. Check glucose first.', 'Donner juste avant ou avec le repas; s’assurer que le repas est là. Vérifier la glycémie avant.'],
+    ['Hypoglycemia, injection site reactions.', 'Hypoglycémie, réactions au site d’injection.']),
+
+  drug('insulin-nph', ['Insulin NPH (intermediate-acting)', 'Insuline NPH (action intermédiaire)'], cat.diabetes, [tag.highAlert],
+    ['Background (basal) insulin for diabetes.', 'Insuline de base (basale) pour le diabète.'],
+    ['Intermediate-acting insulin with a peak several hours after injection.', 'Insuline à action intermédiaire avec un pic plusieurs heures après l’injection.'],
+    ['Cloudy: roll gently to mix, don’t shake. When mixing with regular: draw up clear before cloudy. Watch for lows at the peak.',
+      'Trouble : rouler doucement pour mélanger, ne pas agiter. Avec l’insuline régulière : prélever la claire avant la trouble. Surveiller l’hypoglycémie au pic.'],
+    ['Hypoglycemia (especially at the peak or overnight).', 'Hypoglycémie (surtout au pic ou la nuit).']),
+
+  drug('insulin-glargine', ['Insulin glargine (long-acting)', 'Insuline glargine (longue action)'], cat.diabetes, [tag.highAlert],
+    ['Background (basal) insulin, usually once a day.', 'Insuline de base (basale), habituellement une fois par jour.'],
+    ['Long-acting insulin released slowly over about 24 hours with no real peak.', 'Insuline à longue action libérée lentement sur environ 24 heures sans vrai pic.'],
+    ['Never mix with other insulins in the same syringe. Never give IV. Give at the same time each day.',
+      'Ne jamais mélanger avec une autre insuline dans la même seringue. Jamais IV. Donner à la même heure chaque jour.'],
+    ['Hypoglycemia, injection site reactions.', 'Hypoglycémie, réactions au site d’injection.']),
+
+  drug('metformin', ['Metformin', 'Metformine'], cat.diabetes, [tag.labs],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['Reduces the glucose the liver releases and helps muscles respond better to insulin. Does not usually cause lows on its own.',
+      'Diminue le glucose libéré par le foie et aide les muscles à mieux répondre à l’insuline. Ne cause habituellement pas d’hypoglycémie seule.'],
+    ['Give with meals. Monitor kidney function. Often held around tests with iodinated contrast, per protocol.',
+      'Donner aux repas. Surveiller la fonction rénale. Souvent suspendue autour d’un examen avec produit de contraste iodé, selon le protocole.'],
+    ['Stomach upset, diarrhea; rarely lactic acidosis; low vitamin B12 over time.', 'Malaises gastriques, diarrhée; rarement acidose lactique; carence en B12 à long terme.']),
+
+  drug('gliclazide', ['Gliclazide', 'Gliclazide'], cat.diabetes, [],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['Sulfonylurea: makes the pancreas release more insulin.', 'Sulfonylurée : fait libérer plus d’insuline par le pancréas.'],
+    ['Give with breakfast. Risk of hypoglycemia, especially if a meal is skipped or in older adults.', 'Donner au déjeuner. Risque d’hypoglycémie, surtout si un repas est sauté ou chez la personne âgée.'],
+    ['Hypoglycemia, weight gain.', 'Hypoglycémie, prise de poids.']),
+
+  drug('empagliflozin', ['Empagliflozin', 'Empagliflozine'], cat.diabetes, [],
+    ['Type 2 diabetes; also heart failure and kidney protection.', 'Diabète de type 2; aussi insuffisance cardiaque et protection rénale.'],
+    ['SGLT2 inhibitor: makes the kidneys release extra glucose (and some salt and water) into the urine.', 'Inhibiteur du SGLT2 : fait éliminer par les reins plus de glucose (et un peu de sel et d’eau) dans l’urine.'],
+    ['Teach good genital hygiene and hydration. Usually held when sick or not eating (risk of ketoacidosis even with normal glucose).',
+      'Enseigner une bonne hygiène génitale et l’hydratation. Habituellement suspendu en cas de maladie ou de jeûne (risque d’acidocétose même avec une glycémie normale).'],
+    ['Genital yeast infections, urinary infections, dehydration, ketoacidosis (rare).', 'Infections génitales à levures, infections urinaires, déshydratation, acidocétose (rare).']),
+
+  drug('sitagliptin', ['Sitagliptin', 'Sitagliptine'], cat.diabetes, [],
+    ['Type 2 diabetes.', 'Diabète de type 2.'],
+    ['DPP-4 inhibitor: keeps the gut hormones (incretins) active longer, so more insulin is released after meals.', 'Inhibiteur de la DPP-4 : garde les hormones intestinales (incrétines) actives plus longtemps, donc plus d’insuline après les repas.'],
+    ['Low risk of hypoglycemia alone. Dose depends on kidney function. Report severe stomach pain (pancreatitis).', 'Faible risque d’hypoglycémie seule. Dose selon la fonction rénale. Signaler une douleur abdominale sévère (pancréatite).'],
+    ['Headache, cold symptoms; rarely pancreatitis.', 'Céphalées, symptômes de rhume; rarement pancréatite.']),
+
+  drug('semaglutide', ['Semaglutide', 'Sémaglutide'], cat.diabetes, [],
+    ['Type 2 diabetes; weight management.', 'Diabète de type 2; gestion du poids.'],
+    ['GLP-1 agonist: increases insulin after meals, lowers glucagon, slows stomach emptying and reduces appetite.', 'Agoniste du GLP-1 : augmente l’insuline après les repas, diminue le glucagon, ralentit la vidange gastrique et réduit l’appétit.'],
+    ['Weekly subcut injection. Report severe stomach pain. Nausea is common at the start.', 'Injection SC hebdomadaire. Signaler une douleur abdominale sévère. Nausées fréquentes au début.'],
+    ['Nausea, vomiting, diarrhea, constipation; rarely pancreatitis.', 'Nausées, vomissements, diarrhée, constipation; rarement pancréatite.']),
+
+  drug('glucagon', ['Glucagon', 'Glucagon'], cat.diabetes, [],
+    ['Severe hypoglycemia when the person cannot swallow.', 'Hypoglycémie sévère quand la personne ne peut pas avaler.'],
+    ['Hormone that makes the liver break down its glycogen stores and release glucose into the blood.', 'Hormone qui fait dégrader les réserves de glycogène du foie et libérer du glucose dans le sang.'],
+    ['Turn the person on their side (vomiting is common). Give carbohydrates once they can swallow. Recheck glucose.', 'Tourner la personne sur le côté (vomissements fréquents). Donner des glucides dès qu’elle peut avaler. Revérifier la glycémie.'],
+    ['Nausea, vomiting.', 'Nausées, vomissements.']),
+];

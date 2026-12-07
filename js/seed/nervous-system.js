@@ -1,0 +1,92 @@
+import { drug, cat, tag } from './helpers.js';
+
+export default [
+  drug('lorazepam', ['Lorazepam', 'Lorazépam'], cat.cns, [tag.vitals, tag.fallRisk, tag.antidote],
+    ['Anxiety, seizures, sedation, alcohol withdrawal.', 'Anxiété, convulsions, sédation, sevrage d’alcool.'],
+    ['Benzodiazepine: makes GABA (the brain’s main calming messenger) work stronger, which calms nerve activity.', 'Benzodiazépine : renforce le GABA (principal messager calmant du cerveau), ce qui calme l’activité nerveuse.'],
+    ['Monitor breathing and sedation; fall risk. Antidote: flumazenil. Avoid alcohol.',
+      'Surveiller la respiration et la sédation; risque de chute. Antidote : flumazénil. Éviter l’alcool.'],
+    ['Drowsiness, confusion, respiratory depression, dependence.', 'Somnolence, confusion, dépression respiratoire, dépendance.']),
+
+  drug('diazepam', ['Diazepam', 'Diazépam'], cat.cns, [tag.fallRisk, tag.antidote],
+    ['Anxiety, muscle spasms, seizures, alcohol withdrawal.', 'Anxiété, spasmes musculaires, convulsions, sevrage d’alcool.'],
+    ['Long-acting benzodiazepine: boosts GABA to calm the brain and relax muscles.', 'Benzodiazépine à longue action : renforce le GABA pour calmer le cerveau et détendre les muscles.'],
+    ['Lasts long (builds up in older adults). Monitor sedation and breathing. Antidote: flumazenil.', 'Agit longtemps (s’accumule chez la personne âgée). Surveiller la sédation et la respiration. Antidote : flumazénil.'],
+    ['Drowsiness, confusion, falls, dependence.', 'Somnolence, confusion, chutes, dépendance.']),
+
+  drug('zopiclone', ['Zopiclone', 'Zopiclone'], cat.cns, [tag.fallRisk],
+    ['Short-term insomnia.', 'Insomnie à court terme.'],
+    ['Acts on the same GABA receptors as benzodiazepines to bring on sleep.', 'Agit sur les mêmes récepteurs GABA que les benzodiazépines pour provoquer le sommeil.'],
+    ['Give at bedtime only. Fall risk at night. Short use.', 'Donner seulement au coucher. Risque de chute la nuit. Usage court.'],
+    ['Bitter taste, morning drowsiness, confusion.', 'Goût amer, somnolence le matin, confusion.']),
+
+  drug('haloperidol', ['Haloperidol', 'Halopéridol'], cat.cns, [],
+    ['Psychosis, severe agitation, delirium, nausea (palliative care).', 'Psychose, agitation sévère, délirium, nausées (soins palliatifs).'],
+    ['First-generation antipsychotic: strongly blocks dopamine D2 receptors in the brain.', 'Antipsychotique de 1re génération : bloque fortement les récepteurs D2 de la dopamine dans le cerveau.'],
+    ['Watch for stiffness, tremor and restlessness (extrapyramidal effects), QT prolongation, and fever with rigidity (neuroleptic malignant syndrome).',
+      'Surveiller la raideur, les tremblements et l’agitation (effets extrapyramidaux), l’allongement du QT et la fièvre avec rigidité (syndrome malin des neuroleptiques).'],
+    ['Movement disorders, sedation, QT prolongation.', 'Troubles du mouvement, sédation, allongement du QT.']),
+
+  drug('quetiapine', ['Quetiapine', 'Quétiapine'], cat.cns, [tag.fallRisk],
+    ['Schizophrenia, bipolar disorder, depression (add-on).', 'Schizophrénie, trouble bipolaire, dépression (en ajout).'],
+    ['Second-generation antipsychotic: blocks dopamine and serotonin receptors.', 'Antipsychotique de 2e génération : bloque les récepteurs de la dopamine et de la sérotonine.'],
+    ['Rise slowly (low blood pressure when standing). Monitor weight, glucose and cholesterol.', 'Se lever lentement (hypotension orthostatique). Surveiller le poids, la glycémie et le cholestérol.'],
+    ['Drowsiness, weight gain, dizziness, high glucose.', 'Somnolence, prise de poids, étourdissements, hyperglycémie.']),
+
+  drug('risperidone', ['Risperidone', 'Rispéridone'], cat.cns, [],
+    ['Schizophrenia, bipolar disorder, irritability in autism.', 'Schizophrénie, trouble bipolaire, irritabilité dans l’autisme.'],
+    ['Second-generation antipsychotic: blocks dopamine D2 and serotonin 5-HT2A receptors.', 'Antipsychotique de 2e génération : bloque les récepteurs D2 de la dopamine et 5-HT2A de la sérotonine.'],
+    ['Monitor weight, glucose and movement side effects.', 'Surveiller le poids, la glycémie et les effets sur le mouvement.'],
+    ['Weight gain, movement disorders, high prolactin.', 'Prise de poids, troubles du mouvement, prolactine élevée.']),
+
+  drug('sertraline', ['Sertraline', 'Sertraline'], cat.cns, [],
+    ['Depression, anxiety, OCD, PTSD.', 'Dépression, anxiété, TOC, TSPT.'],
+    ['SSRI: blocks serotonin from being taken back into nerve cells, so more serotonin stays active between them.', 'ISRS : empêche la recapture de la sérotonine par les neurones, donc plus de sérotonine reste active entre eux.'],
+    ['Takes 2–6 weeks for full effect. Watch for suicidal thoughts at the start (especially young people). Don’t stop suddenly. Risk of serotonin syndrome with other serotonergic drugs.',
+      'Prend 2 à 6 semaines pour un plein effet. Surveiller les idées suicidaires au début (surtout chez les jeunes). Ne pas cesser brusquement. Risque de syndrome sérotoninergique avec d’autres médicaments sérotoninergiques.'],
+    ['Nausea, insomnia, sexual dysfunction, low sodium in older adults.', 'Nausées, insomnie, dysfonction sexuelle, hyponatrémie chez la personne âgée.']),
+
+  drug('escitalopram', ['Escitalopram', 'Escitalopram'], cat.cns, [],
+    ['Depression, generalized anxiety.', 'Dépression, anxiété généralisée.'],
+    ['SSRI: increases serotonin available between nerve cells by blocking its reuptake.', 'ISRS : augmente la sérotonine disponible entre les neurones en bloquant sa recapture.'],
+    ['Takes weeks to work. Watch for suicidal thoughts at the start. Caution with QT prolongation.', 'Prend des semaines à agir. Surveiller les idées suicidaires au début. Prudence en cas d’allongement du QT.'],
+    ['Nausea, sexual dysfunction, insomnia or drowsiness.', 'Nausées, dysfonction sexuelle, insomnie ou somnolence.']),
+
+  drug('trazodone', ['Trazodone', 'Trazodone'], cat.cns, [tag.fallRisk],
+    ['Insomnia (low dose), depression.', 'Insomnie (faible dose), dépression.'],
+    ['Blocks some serotonin receptors and histamine receptors (sedation) and weakly blocks serotonin reuptake.', 'Bloque certains récepteurs de la sérotonine et de l’histamine (sédation) et bloque faiblement la recapture de la sérotonine.'],
+    ['Give at bedtime. Rise slowly (dizziness). Fall risk.', 'Donner au coucher. Se lever lentement (étourdissements). Risque de chute.'],
+    ['Drowsiness, dizziness, low blood pressure when standing.', 'Somnolence, étourdissements, hypotension orthostatique.']),
+
+  drug('lithium', ['Lithium', 'Lithium'], cat.cns, [tag.highAlert, tag.labs],
+    ['Bipolar disorder (mood stabilizer).', 'Trouble bipolaire (stabilisateur de l’humeur).'],
+    ['Exact mechanism not fully known: changes signalling inside nerve cells and stabilizes mood.', 'Mécanisme exact mal connu : modifie la signalisation à l’intérieur des neurones et stabilise l’humeur.'],
+    ['Narrow safe range: monitor lithium levels, kidney and thyroid function. Keep salt and fluid intake steady; dehydration raises levels. Toxicity: vomiting, diarrhea, coarse tremor, confusion.',
+      'Marge thérapeutique étroite : surveiller la lithémie, la fonction rénale et thyroïdienne. Garder un apport constant en sel et en liquides; la déshydratation augmente le taux. Toxicité : vomissements, diarrhée, tremblements grossiers, confusion.'],
+    ['Fine tremor, thirst, frequent urination, weight gain, hypothyroidism.', 'Tremblements fins, soif, mictions fréquentes, prise de poids, hypothyroïdie.']),
+
+  drug('phenytoin', ['Phenytoin', 'Phénytoïne'], cat.cns, [tag.labs],
+    ['Seizures.', 'Convulsions.'],
+    ['Blocks sodium channels in nerve cells, which stops the rapid repeated firing that spreads a seizure.', 'Bloque les canaux sodiques des neurones, ce qui arrête les décharges rapides et répétées qui propagent une crise.'],
+    ['Narrow safe range: monitor levels. IV: only with normal saline, slowly, with cardiac monitoring. Teach good mouth care.',
+      'Marge thérapeutique étroite : surveiller les taux. IV : seulement avec NaCl 0,9 %, lentement, avec monitorage cardiaque. Enseigner une bonne hygiène buccale.'],
+    ['Gum overgrowth, unsteady walk, nystagmus, rash; hypotension and arrhythmias if given IV too fast.', 'Hyperplasie gingivale, démarche instable, nystagmus, éruption cutanée; hypotension et arythmies si IV trop rapide.']),
+
+  drug('levetiracetam', ['Levetiracetam', 'Lévétiracétam'], cat.cns, [],
+    ['Seizures.', 'Convulsions.'],
+    ['Attaches to a protein (SV2A) that controls neurotransmitter release, which calms abnormal brain activity.', 'Se lie à une protéine (SV2A) qui contrôle la libération des neurotransmetteurs, ce qui calme l’activité cérébrale anormale.'],
+    ['Don’t stop suddenly (seizure risk). Watch for mood changes and irritability.', 'Ne pas cesser brusquement (risque de convulsions). Surveiller les changements d’humeur et l’irritabilité.'],
+    ['Drowsiness, dizziness, irritability, mood changes.', 'Somnolence, étourdissements, irritabilité, changements d’humeur.']),
+
+  drug('donepezil', ['Donepezil', 'Donépézil'], cat.cns, [],
+    ['Alzheimer’s disease (memory and thinking).', 'Maladie d’Alzheimer (mémoire et pensée).'],
+    ['Blocks acetylcholinesterase, the enzyme that breaks down acetylcholine, so more acetylcholine is available for memory.', 'Bloque l’acétylcholinestérase, l’enzyme qui détruit l’acétylcholine, donc plus d’acétylcholine est disponible pour la mémoire.'],
+    ['Usually given at bedtime. Watch for slow heart rate and fainting. Slows decline, does not cure.', 'Habituellement donné au coucher. Surveiller la bradycardie et les syncopes. Ralentit le déclin, ne guérit pas.'],
+    ['Nausea, diarrhea, vivid dreams, slow heart rate.', 'Nausées, diarrhée, rêves intenses, bradycardie.']),
+
+  drug('levodopa-carbidopa', ['Levodopa-carbidopa', 'Lévodopa-carbidopa'], cat.cns, [tag.fallRisk],
+    ['Parkinson’s disease.', 'Maladie de Parkinson.'],
+    ['Levodopa is changed into dopamine in the brain; carbidopa stops it from being changed too early in the body, so more reaches the brain.', 'La lévodopa est transformée en dopamine dans le cerveau; la carbidopa empêche sa transformation trop tôt dans le corps, donc plus atteint le cerveau.'],
+    ['Give at exactly the scheduled times. High-protein meals can reduce its effect. Fall risk (low blood pressure when standing).', 'Donner exactement aux heures prévues. Les repas riches en protéines peuvent réduire l’effet. Risque de chute (hypotension orthostatique).'],
+    ['Nausea, involuntary movements, low blood pressure when standing, hallucinations.', 'Nausées, mouvements involontaires, hypotension orthostatique, hallucinations.']),
+];

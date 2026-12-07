@@ -1,0 +1,61 @@
+import { drug, cat, tag } from './helpers.js';
+
+export default [
+  drug('warfarin', ['Warfarin', 'Warfarine'], cat.anticoag, [tag.highAlert, tag.labs, tag.antidote],
+    ['Prevent and treat blood clots (e.g., atrial fibrillation, DVT, mechanical valves).', 'Prévenir et traiter les caillots (ex. fibrillation auriculaire, TVP, valves mécaniques).'],
+    ['Blocks vitamin K in the liver, so the liver makes fewer clotting factors (II, VII, IX, X). Takes several days to work fully.',
+      'Bloque la vitamine K dans le foie, donc le foie fabrique moins de facteurs de coagulation (II, VII, IX, X). Prend plusieurs jours pour agir pleinement.'],
+    ['Monitor INR. Antidote: vitamin K. Teach a steady intake of vitamin K foods and to report bleeding. Many drug interactions.',
+      'Surveiller le RNI. Antidote : vitamine K. Enseigner un apport constant en aliments riches en vitamine K et à signaler tout saignement. Nombreuses interactions.'],
+    ['Bleeding, bruising.', 'Saignements, ecchymoses.']),
+
+  drug('heparin', ['Heparin', 'Héparine'], cat.anticoag, [tag.highAlert, tag.labs, tag.antidote],
+    ['Prevent and treat blood clots.', 'Prévenir et traiter les caillots.'],
+    ['Boosts antithrombin, which switches off thrombin and factor Xa, so clots cannot form or grow. Works right away IV.',
+      'Renforce l’antithrombine, qui désactive la thrombine et le facteur Xa, donc les caillots ne peuvent pas se former ni grossir. Agit immédiatement IV.'],
+    ['Monitor aPTT (unfractionated heparin) and platelets (risk of HIT). Antidote: protamine sulfate.',
+      'Surveiller le TCA (héparine non fractionnée) et les plaquettes (risque de TIH). Antidote : sulfate de protamine.'],
+    ['Bleeding, low platelets.', 'Saignements, thrombocytopénie.']),
+
+  drug('enoxaparin', ['Enoxaparin', 'Énoxaparine'], cat.anticoag, [tag.highAlert],
+    ['Prevent DVT; treat blood clots.', 'Prévenir la TVP; traiter les caillots.'],
+    ['Low molecular weight heparin: works with antithrombin to block mostly factor Xa.', 'Héparine de faible poids moléculaire : agit avec l’antithrombine pour bloquer surtout le facteur Xa.'],
+    ['Give subcut in the abdomen. Don’t expel the air bubble in the prefilled syringe; don’t rub the site. Monitor platelets and bleeding.',
+      'Administrer en SC dans l’abdomen. Ne pas expulser la bulle d’air de la seringue préremplie; ne pas frotter le site. Surveiller les plaquettes et les saignements.'],
+    ['Bleeding, bruising at the injection site.', 'Saignements, ecchymoses au site d’injection.']),
+
+  drug('apixaban', 'Apixaban', cat.anticoag, [tag.highAlert],
+    ['Prevent stroke in atrial fibrillation; prevent and treat DVT and PE.', 'Prévenir l’AVC en fibrillation auriculaire; prévenir et traiter la TVP et l’EP.'],
+    ['Directly blocks factor Xa, a key step in making clots.', 'Bloque directement le facteur Xa, une étape clé de la formation des caillots.'],
+    ['No routine INR needed. Don’t skip doses (protection drops quickly). Report bleeding. Usually held before surgery as ordered.',
+      'Pas de RNI de routine. Ne pas sauter de doses (la protection baisse vite). Signaler les saignements. Habituellement suspendu avant une chirurgie selon l’ordonnance.'],
+    ['Bleeding, bruising.', 'Saignements, ecchymoses.']),
+
+  drug('rivaroxaban', 'Rivaroxaban', cat.anticoag, [tag.highAlert],
+    ['Prevent stroke in atrial fibrillation; prevent and treat DVT and PE.', 'Prévenir l’AVC en fibrillation auriculaire; prévenir et traiter la TVP et l’EP.'],
+    ['Directly blocks factor Xa.', 'Bloque directement le facteur Xa.'],
+    ['Higher-strength tablets are taken with food. Report bleeding. Check kidney function.', 'Les comprimés plus forts se prennent avec de la nourriture. Signaler les saignements. Vérifier la fonction rénale.'],
+    ['Bleeding.', 'Saignements.']),
+
+  drug('dabigatran', 'Dabigatran', cat.anticoag, [tag.highAlert, tag.antidote],
+    ['Prevent stroke in atrial fibrillation; treat DVT and PE.', 'Prévenir l’AVC en fibrillation auriculaire; traiter la TVP et l’EP.'],
+    ['Directly blocks thrombin (factor IIa).', 'Bloque directement la thrombine (facteur IIa).'],
+    ['Swallow capsules whole, keep them in the original bottle. Antidote: idarucizumab. Check kidney function.',
+      'Avaler les capsules entières et les garder dans le flacon d’origine. Antidote : idarucizumab. Vérifier la fonction rénale.'],
+    ['Bleeding, indigestion.', 'Saignements, dyspepsie.']),
+
+  drug('asa', ['Acetylsalicylic acid (ASA, aspirin)', 'Acide acétylsalicylique (AAS, aspirine)'], cat.anticoag, [],
+    ['Low dose: prevent heart attack and stroke. Higher doses: pain, fever, inflammation.', 'Faible dose : prévenir l’infarctus et l’AVC. Doses plus fortes : douleur, fièvre, inflammation.'],
+    ['Permanently blocks COX-1 in platelets, so they make less thromboxane and stick together less for their whole life (about 7–10 days).',
+      'Bloque de façon permanente la COX-1 des plaquettes, qui fabriquent moins de thromboxane et s’agrègent moins pour toute leur vie (environ 7 à 10 jours).'],
+    ['Watch for bleeding and stomach pain. Not for children with viral illness (Reye syndrome). Often stopped before surgery as ordered.',
+      'Surveiller les saignements et les douleurs gastriques. Pas chez l’enfant avec une infection virale (syndrome de Reye). Souvent cessé avant une chirurgie selon l’ordonnance.'],
+    ['GI bleeding, stomach upset, ringing in the ears (high doses).', 'Saignement digestif, malaises gastriques, acouphènes (fortes doses).']),
+
+  drug('clopidogrel', ['Clopidogrel', 'Clopidogrel'], cat.anticoag, [],
+    ['Prevent clots after a heart attack, stent or stroke.', 'Prévenir les caillots après un infarctus, une endoprothèse ou un AVC.'],
+    ['Antiplatelet: blocks the P2Y12 (ADP) receptor on platelets so they cannot stick together.', 'Antiplaquettaire : bloque le récepteur P2Y12 (ADP) des plaquettes pour les empêcher de s’agréger.'],
+    ['Don’t stop without the prescriber (stent clot risk). Report bleeding. Often held before surgery as ordered.',
+      'Ne pas cesser sans le prescripteur (risque de caillot dans l’endoprothèse). Signaler les saignements. Souvent suspendu avant une chirurgie selon l’ordonnance.'],
+    ['Bleeding, bruising.', 'Saignements, ecchymoses.']),
+];

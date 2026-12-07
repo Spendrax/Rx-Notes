@@ -19,17 +19,20 @@ function fillSelect(select, allLabel, options, selected) {
     ...options.map(value => el('option', { value, selected: value === selected }, value)));
 }
 
-const section = (title, text) => (text ? [el('h3', {}, title), el('p', {}, text)] : []);
+// One section of an entry; className sets its colour (see styles.css).
+const section = (title, text, className) => (text ? [el('h3', { className }, title), el('p', { className }, text)] : []);
 
 function entryCard(view) {
   return el('details', { className: 'entry' },
     el('summary', {},
       el('span', { className: 'name' }, view.name),
+      view.brands ? el('span', { className: 'brands' }, view.brands) : '',
       el('span', { className: 'cat' }, view.category),
       view.example ? el('span', { className: 'badge' }, t('example')) : ''),
-    ...section(t('use'), view.use),
-    ...section(t('nursing'), view.nursing),
-    ...section(t('sideEffects'), view.sideEffects),
+    ...section(t('use'), view.use, 'use'),
+    ...section(t('mechanism'), view.mechanism, 'mechanism'),
+    ...section(t('nursing'), view.nursing, 'nursing'),
+    ...section(t('sideEffects'), view.sideEffects, 'side-effects'),
     view.tags.length ? el('p', { className: 'tags' }, ...view.tags.map(tag => el('span', { className: 'tag' }, tag))) : '',
     el('button', { type: 'button', onclick: () => openEditor(view.raw) }, t('edit')));
 }
@@ -66,7 +69,7 @@ const field = name => form.elements.namedItem(name);
 function openEditor(entry = null) {
   const view = entry ? localizeEntry(entry, getLang()) : null;
   editingId = entry ? entry.id : null;
-  ['name', 'category', 'use', 'nursing', 'sideEffects'].forEach(name => { field(name).value = view ? view[name] : ''; });
+  ['name', 'brands', 'category', 'use', 'mechanism', 'nursing', 'sideEffects'].forEach(name => { field(name).value = view ? view[name] : ''; });
   field('tags').value = view ? view.tags.join(', ') : '';
   $('editor-title').textContent = t(entry ? 'editEntry' : 'newEntry');
   $('delete').hidden = !entry;
@@ -80,9 +83,11 @@ form.addEventListener('submit', event => {
     id: editingId ?? crypto.randomUUID(),
     example: false,
     name: field('name').value.trim(),
+    brands: field('brands').value.trim(),
     category: field('category').value.trim(),
     tags: field('tags').value.split(',').reduce((tags, tag) => { if (tag.trim()) tags.push(tag.trim()); return tags; }, []),
     use: field('use').value.trim(),
+    mechanism: field('mechanism').value.trim(),
     nursing: field('nursing').value.trim(),
     sideEffects: field('sideEffects').value.trim(),
   };
@@ -145,7 +150,7 @@ function setTheme(theme) {
   $('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
   localStorage.setItem(THEME_KEY, theme);
 }
-setTheme(localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+setTheme(localStorage.getItem(THEME_KEY) || 'dark');
 $('theme-toggle').addEventListener('click', () =>
   setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 

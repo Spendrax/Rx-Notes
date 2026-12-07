@@ -2,7 +2,7 @@
 // A text value is either a plain string (entries the student typed)
 // or { en, fr } (the bilingual starter entries).
 
-const TEXT_FIELDS = ['name', 'category', 'use', 'nursing', 'sideEffects'];
+const TEXT_FIELDS = ['name', 'brands', 'category', 'use', 'mechanism', 'nursing', 'sideEffects'];
 
 export const localize = (value, lang) =>
   value && typeof value === 'object' ? (value[lang] || value.en || value.fr || '') : (value || '');
@@ -17,8 +17,10 @@ export function localizeEntry(entry, lang) {
     id: entry.id,
     example: entry.example === true,
     name: localize(entry.name, lang),
+    brands: localize(entry.brands, lang),
     category: localize(entry.category, lang),
     use: localize(entry.use, lang),
+    mechanism: localize(entry.mechanism, lang),
     nursing: localize(entry.nursing, lang),
     sideEffects: localize(entry.sideEffects, lang),
     tags: (entry.tags || []).map(tag => localize(tag, lang)),
@@ -32,7 +34,7 @@ export function visibleEntries(entries, { query = '', category = '', tag = '' },
   return entries
     .reduce((out, entry) => {
       const view = localizeEntry(entry, lang);
-      const text = normalize([view.name, view.category, view.use, view.nursing, view.sideEffects, ...view.tags].join(' '));
+      const text = normalize([view.name, view.brands, view.category, view.use, view.mechanism, view.nursing, view.sideEffects, ...view.tags].join(' '));
       const matches = (!q || text.includes(q))
         && (!category || view.category === category)
         && (!tag || view.tags.includes(tag));

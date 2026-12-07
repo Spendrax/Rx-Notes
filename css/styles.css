@@ -1,38 +1,69 @@
-:root {
-  --bg: #f6f8f8;
-  --card: #ffffff;
-  --text: #1c2b2b;
-  --muted: #5c6f6f;
-  --border: #d5dfdf;
-  --accent: #0f766e;
-  --accent-text: #ffffff;
-  --danger: #b42318;
-  --badge: #fff4d6;
-  --badge-text: #7a4b00;
+/* Look based on a handwritten study note: black grid paper, handwritten font,
+   white text, pink highlights, yellow key notes, red complications. */
+
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('../fonts/patrick-hand-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('../fonts/patrick-hand-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-display: swap;
 }
 
-[data-theme="dark"] {
-  --bg: #121816;
-  --card: #1c2422;
-  --text: #e4eeec;
-  --muted: #9bb0ad;
-  --border: #33403d;
-  --accent: #2dd4bf;
-  --accent-text: #0b1513;
-  --danger: #f97066;
-  --badge: #4a3a10;
-  --badge-text: #ffe1a1;
+/* Dark: the look of the picture (default) */
+:root, [data-theme="dark"] {
+  --paper: #050505;
+  --grid: #1f1f1f;
+  --panel: rgb(5 5 5 / 0.85);
+  --text: #f7f7f7;
+  --muted: #b9b9b9;
+  --border: #3a3a3a;
+  --pink: #f58fd8;
+  --yellow: #ffe45c;
+  --red: #ff5a67;
+  --pill: #f8d9f5;
+  --pill-text: #241422;
+  --font: 'Patrick Hand', 'Comic Sans MS', cursive;
+}
+
+/* Light: same note style on white grid paper */
+[data-theme="light"] {
+  --paper: #fdfcfb;
+  --grid: #e7e4e4;
+  --panel: rgb(255 255 255 / 0.85);
+  --text: #1d1a1c;
+  --muted: #5e5a5c;
+  --border: #d6d0d3;
+  --pink: #c2338f;
+  --yellow: #8f6a00;
+  --red: #c81e32;
+  --pill: #f8d9f5;
+  --pill-text: #241422;
 }
 
 * { box-sizing: border-box; }
 
+/* Hand-drawn look: underlines go straight through letters like p and g */
+h1, h2, h3, .name { text-decoration-skip-ink: none; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  line-height: 1.4;
   color: var(--text);
-  line-height: 1.5;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
+
+/* ---------- Top bar and title ---------- */
 
 .topbar {
   position: sticky;
@@ -42,25 +73,53 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--accent-text);
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid var(--border);
 }
-.topbar h1 { margin: 0; font-size: 1.15rem; }
+
+.topbar h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 400;
+  text-decoration: underline var(--pink) 4px;
+  text-underline-offset: 6px;
+}
+/* Pink "sparkle" dashes on each side of the title, like the note's heading */
+.topbar h1::before, .topbar h1::after {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin: 0 0.4rem;
+  vertical-align: middle;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M4 4l16 5M3 13h20M4 22l16-5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M4 4l16 5M3 13h20M4 22l16-5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  background: var(--pink);
+}
+.topbar h1::after { transform: scaleX(-1); }
+
 .topbar .actions { display: flex; gap: 0.4rem; }
-.topbar button { background: transparent; color: inherit; border-color: currentColor; }
+
+@media (max-width: 480px) {
+  .topbar h1 { font-size: 1.5rem; }
+  .topbar h1::before, .topbar h1::after { width: 18px; height: 18px; margin: 0 0.2rem; }
+}
 
 main { max-width: 760px; margin: 0 auto; padding: 1rem; }
 
+/* Yellow boxed note, like "DVI" in the picture */
 .disclaimer {
   margin-top: 0;
-  padding: 0.6rem 0.8rem;
-  border-left: 4px solid var(--badge-text);
-  background: var(--badge);
-  color: var(--badge-text);
-  font-size: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--yellow);
   border-radius: 6px;
+  color: var(--yellow);
+  background: var(--panel);
 }
+
+/* ---------- Controls ---------- */
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
 .toolbar input[type="search"] { flex: 1 1 100%; }
@@ -69,67 +128,111 @@ main { max-width: 760px; margin: 0 auto; padding: 1rem; }
 button, input, select, textarea {
   font: inherit;
   color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.75rem;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
 }
-button { cursor: pointer; }
-button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-button.danger { color: var(--danger); border-color: var(--danger); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+textarea { border-radius: 14px; }
+input:focus, select:focus, textarea:focus { border-color: var(--pink); }
+button { cursor: pointer; border-color: var(--pink); color: var(--pink); }
+button.primary { background: var(--pill); color: var(--pill-text); border-color: var(--pink); }
+button.danger { color: var(--red); border-color: var(--red); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-.count { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0; }
+.count { color: var(--muted); margin: 0.4rem 0; }
+
+/* ---------- List ---------- */
 
 .letter {
-  margin: 1.2rem 0 0.4rem;
-  font-size: 1rem;
-  color: var(--accent);
-  border-bottom: 1px solid var(--border);
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--pink);
 }
 
 .entry {
-  background: var(--card);
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 0.5rem;
-  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 1rem;
 }
-.entry summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
-.entry .name { font-weight: 600; }
-.entry .cat { color: var(--muted); font-size: 0.9rem; }
-.entry h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin: 0.8rem 0 0.1rem; }
+.entry summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.entry .name {
+  font-size: 1.5rem;
+  text-decoration: underline var(--pink) 3px;
+  text-underline-offset: 4px;
+}
+.entry .brands { color: var(--muted); font-size: 1rem; }
+.brands strong { color: var(--muted); }
+.entry h3 { font-size: 1.2rem; font-weight: 400; margin: 0.9rem 0 0.1rem; }
 .entry p { margin: 0; }
-.entry > button { margin-top: 0.8rem; }
+.entry > button { margin-top: 0.9rem; }
 
-.badge, .tag {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.5rem;
+/* Each section keeps one colour, as in the note */
+.use { color: var(--text); }
+.mechanism { color: var(--pink); }
+.nursing { color: var(--yellow); }
+.side-effects { color: var(--red); }
+
+/* Category = soft pink pill, like "Acides aminés" */
+.cat {
+  background: var(--pill);
+  color: var(--pill-text);
+  border: 2px solid var(--pink);
   border-radius: 999px;
+  padding: 0 0.7rem;
+  font-size: 1rem;
 }
-.badge { background: var(--badge); color: var(--badge-text); }
-.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.7rem !important; }
-.tag { border: 1px solid var(--accent); color: var(--accent); }
+.badge {
+  border: 2px solid var(--yellow);
+  color: var(--yellow);
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  font-size: 0.95rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.8rem !important; }
+.tag {
+  border: 2px solid var(--pink);
+  color: var(--pink);
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  font-size: 0.95rem;
+}
 
 .empty { text-align: center; color: var(--muted); padding: 2rem 0; }
 
+/* ---------- Pop-ups ---------- */
+
 dialog {
   width: min(560px, 94vw);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
+  border: 2px solid var(--pink);
+  border-radius: 16px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--text);
   padding: 1.2rem;
 }
-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
-dialog h2 { margin-top: 0; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog h2 { margin-top: 0; font-weight: 400; text-decoration: underline var(--pink) 3px; text-underline-offset: 5px; }
 dialog label { display: block; margin-bottom: 0.7rem; }
-dialog label span { display: block; font-size: 0.9rem; color: var(--muted); }
+dialog label span { display: block; color: var(--muted); }
 dialog input, dialog textarea { width: 100%; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
 .dialog-actions .danger { margin-right: auto; }
 
 .flashcard { min-height: 10rem; }
-.flashcard h3 { font-size: 1.6rem; text-align: center; margin: 1.5rem 0; }
-.flashcard .answer p { margin: 0.3rem 0; }
-.card-done { text-align: center; font-size: 1.2rem; padding: 2rem 0; }
+.flashcard h3 {
+  font-size: 2.2rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 1.5rem 0;
+  text-decoration: underline var(--pink) 4px;
+  text-underline-offset: 6px;
+}
+.flashcard .answer p { margin: 0.4rem 0; }
+.card-done { text-align: center; font-size: 1.5rem; padding: 2rem 0; }

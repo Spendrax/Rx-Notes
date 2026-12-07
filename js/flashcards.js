@@ -11,7 +11,7 @@ function shuffle(cards) {
   return cards;
 }
 
-const line = (label, text) => (text ? el('p', {}, el('strong', {}, `${label}${getLang() === 'fr' ? ' : ' : ': '}`), text) : '');
+const line = (label, text, className) => (text ? el('p', { className }, el('strong', {}, `${label}${getLang() === 'fr' ? ' : ' : ': '}`), text) : '');
 
 export function openFlashcards(views) {
   const deck = shuffle([...views]);
@@ -34,10 +34,12 @@ export function openFlashcards(views) {
     const card = deck[0];
     $('card-progress').textContent = t('remaining', deck.length);
     answer = el('div', { className: 'answer', hidden: true },
+      line(t('brands'), card.brands, 'brands'),
       line(t('category'), card.category),
-      line(t('use'), card.use),
-      line(t('nursing'), card.nursing),
-      line(t('sideEffects'), card.sideEffects));
+      line(t('use'), card.use, 'use'),
+      line(t('mechanism'), card.mechanism, 'mechanism'),
+      line(t('nursing'), card.nursing, 'nursing'),
+      line(t('sideEffects'), card.sideEffects, 'side-effects'));
     $('card-body').replaceChildren(el('h3', {}, card.name), answer);
     setButtons(false);
   }

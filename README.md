@@ -2,13 +2,16 @@
 
 Rx Notes is a small bilingual (English / French) study app for nursing students. Look up medications and notes fast, organize them, and study them with flashcards.
 
-> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 22 starter entries are marked “Example – verify” and have no doses on purpose.
+> **Study aid only.** It does not replace a drug guide, course notes or the prescriber’s order. The 103 starter medications are marked “Example – verify” and have no doses on purpose.
 
 ## Features
 
-- **Search bar**: instant, ignores accents (`heparine` finds *Héparine*)
+- **103 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
+- **Handwritten study-note look**: black grid paper, pink highlights, yellow key notes, red side effects (light version too)
+
+- **Search bar**: instant, ignores accents (`heparine` finds *Héparine*) and finds brand names (`lasix` finds *Furosemide*)
 - **Categories, tags and A–Z list** with letter headings
-- **Add, edit, delete** your own entries (name, category, tags, used for, nursing considerations, side effects)
+- **Add, edit, delete** your own entries, with the same fields
 - **Flashcards** for whatever is shown (search + filters apply): “Got it” or “Study again”
 - **Export / import** a `.json` file to share a list with classmates (imports are checked; same entries get updated, not duplicated)
 - **English / French** toggle, **dark mode**
@@ -37,11 +40,12 @@ npm test           # checks search, filters, import and merge
 | File | What it does |
 |------|--------------|
 | `index.html` | Page layout and the two pop-ups (edit form, flashcards) |
-| `css/styles.css` | Look, light and dark themes |
+| `css/styles.css` | Look (colours of each section, grid paper), light and dark themes |
+| `fonts/` | Patrick Hand handwritten font (free, SIL Open Font License), stored in the app so it works offline |
 | `js/app.js` | Main screen: list, search, filters, add/edit, language, theme |
 | `js/entries.js` | Data logic: search, filters, import checking, merging (no screen code) |
-| `js/seed.js` | The 22 bilingual starter entries |
-| `js/store.js` | Saving in the browser |
+| `js/seed/` | The starter medications: one file per drug class, plus `brand-names.js` (all brand names in one list) and `index.js` (puts them together) |
+| `js/store.js` | Saving in the browser; after an update, adds new starter medications without bringing back deleted ones |
 | `js/flashcards.js` | Flashcard mode |
 | `js/transfer.js` | Export / import files |
 | `js/install.js` | The Install button |
@@ -51,3 +55,7 @@ npm test           # checks search, filters, import and merge
 | `tests/entries.test.js` | Automatic checks |
 
 Entries a student types are saved in the language they typed them in. Starter entries switch language with the toggle.
+
+## Adding a starter medication
+
+Open the file for its drug class in `js/seed/` and copy an existing `drug(...)` block. Each text is written as `['English', 'Français']`. Add its brand names to `js/seed/brand-names.js`. Run `npm test` to check that nothing is missing.
