@@ -39,4 +39,23 @@ export default [
     ['Restores glutathione in the liver, which neutralizes the toxic product of acetaminophen.', 'Rétablit le glutathion dans le foie, qui neutralise le produit toxique de l’acétaminophène.'],
     ['Most effective when started early after the overdose. Watch for allergic-type reactions during IV infusion.', 'Plus efficace si commencée tôt après la surdose. Surveiller les réactions de type allergique pendant la perfusion IV.'],
     ['Nausea, vomiting, rash, flushing.', 'Nausées, vomissements, éruption cutanée, rougeurs.']),
+
+  drug('norepinephrine', ['Norepinephrine', 'Norépinéphrine'], cat.emergency, [tag.highAlert, tag.vitals],
+    ['Shock with very low blood pressure (e.g., septic shock).', 'Choc avec pression très basse (ex. choc septique).'],
+    ['Vasopressor: mostly stimulates alpha-1 receptors, tightening blood vessels and raising blood pressure.', 'Vasopresseur : stimule surtout les récepteurs alpha-1, resserre les vaisseaux et augmente la pression.'],
+    ['By pump, ideally in a central line; continuous blood pressure monitoring, adjusted to the target. Check the IV site often (tissue damage if it leaks).',
+      'Par pompe, idéalement par voie centrale; surveillance continue de la pression, ajustée selon la cible. Vérifier souvent le site IV (lésions tissulaires en cas de fuite).'],
+    ['High blood pressure, arrhythmias, poor circulation in fingers and toes, tissue damage if it leaks.', 'Hypertension, arythmies, mauvaise circulation aux doigts et orteils, lésions en cas de fuite.']),
+
+  drug('protamine', ['Protamine sulfate', 'Sulfate de protamine'], cat.emergency, [],
+    ['Reverse heparin.', 'Renverser l’héparine.'],
+    ['Binds to heparin and neutralizes it.', 'Se lie à l’héparine et la neutralise.'],
+    ['Give IV slowly. Watch for low blood pressure and allergic reactions (higher risk with fish allergy or prior protamine-insulin use).', 'Donner IV lentement. Surveiller l’hypotension et les réactions allergiques (risque accru avec allergie au poisson ou usage antérieur d’insuline avec protamine).'],
+    ['Low blood pressure, slow heart rate, allergic reaction.', 'Hypotension, bradycardie, réaction allergique.']),
+
+  drug('activated-charcoal', ['Activated charcoal', 'Charbon activé'], cat.emergency, [],
+    ['Some poisonings and overdoses by mouth.', 'Certaines intoxications et surdoses par la bouche.'],
+    ['Traps (adsorbs) many drugs and toxins in the gut so they are not absorbed.', 'Piège (adsorbe) plusieurs médicaments et toxines dans l’intestin pour qu’ils ne soient pas absorbés.'],
+    ['Best within about 1 hour. Only if the airway is protected. Does not work for alcohol, iron, lithium or corrosives.', 'Plus efficace dans l’heure environ. Seulement si les voies respiratoires sont protégées. Inefficace pour l’alcool, le fer, le lithium et les corrosifs.'],
+    ['Black stools, vomiting, constipation, aspiration risk.', 'Selles noires, vomissements, constipation, risque d’aspiration.']),
 ];

@@ -68,4 +68,18 @@ export default [
     ['Effect varies a lot from person to person (liver metabolism). Not for children. Prevent constipation.',
       'L’effet varie beaucoup d’une personne à l’autre (métabolisme hépatique). Pas chez l’enfant. Prévenir la constipation.'],
     ['Constipation, drowsiness, nausea.', 'Constipation, somnolence, nausées.']),
+
+  drug('tramadol', ['Tramadol', 'Tramadol'], cat.analgesic, [tag.opioid, tag.antidote],
+    ['Moderate pain.', 'Douleur modérée.'],
+    ['Weak opioid on mu receptors; also blocks the reuptake of serotonin and norepinephrine, which dampens pain signals.',
+      'Opioïde faible sur les récepteurs mu; bloque aussi la recapture de la sérotonine et de la noradrénaline, ce qui atténue les signaux de douleur.'],
+    ['Seizure risk (higher doses, epilepsy). Risk of serotonin syndrome with antidepressants. Monitor breathing and sedation.',
+      'Risque de convulsions (doses élevées, épilepsie). Risque de syndrome sérotoninergique avec les antidépresseurs. Surveiller la respiration et la sédation.'],
+    ['Nausea, dizziness, constipation, seizures.', 'Nausées, étourdissements, constipation, convulsions.']),
+
+  drug('celecoxib', ['Celecoxib', 'Célécoxib'], cat.analgesic, [],
+    ['Arthritis pain and inflammation.', 'Douleur et inflammation de l’arthrite.'],
+    ['NSAID that blocks mostly COX-2 (inflammation) and spares COX-1, so it is gentler on the stomach.', 'AINS qui bloque surtout la COX-2 (inflammation) et épargne la COX-1, donc plus doux pour l’estomac.'],
+    ['Ask about sulfa allergy. Caution with heart disease (raises cardiovascular risk) and kidney disease.', 'Vérifier l’allergie aux sulfamidés. Prudence en cas de maladie cardiaque (risque cardiovasculaire) et rénale.'],
+    ['Stomach upset, fluid retention, high blood pressure, kidney injury.', 'Malaises gastriques, rétention d’eau, hypertension, atteinte rénale.']),
 ];

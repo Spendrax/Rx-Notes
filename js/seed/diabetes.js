@@ -67,4 +67,22 @@ export default [
     ['Hormone that makes the liver break down its glycogen stores and release glucose into the blood.', 'Hormone qui fait dégrader les réserves de glycogène du foie et libérer du glucose dans le sang.'],
     ['Turn the person on their side (vomiting is common). Give carbohydrates once they can swallow. Recheck glucose.', 'Tourner la personne sur le côté (vomissements fréquents). Donner des glucides dès qu’elle peut avaler. Revérifier la glycémie.'],
     ['Nausea, vomiting.', 'Nausées, vomissements.']),
+
+  drug('insulin-aspart', ['Insulin aspart (rapid-acting)', 'Insuline asparte (action rapide)'], cat.diabetes, [tag.highAlert],
+    ['Mealtime insulin; insulin pumps.', 'Insuline des repas; pompes à insuline.'],
+    ['Rapid-acting insulin: starts within about 10–20 minutes and moves glucose into cells.', 'Insuline à action rapide : agit en environ 10 à 20 minutes et fait entrer le glucose dans les cellules.'],
+    ['Give right before the meal; make sure the person will eat. Check glucose first.', 'Donner juste avant le repas; s’assurer que la personne va manger. Vérifier la glycémie avant.'],
+    ['Hypoglycemia, injection site reactions.', 'Hypoglycémie, réactions au site d’injection.']),
+
+  drug('insulin-degludec', ['Insulin degludec (ultra long-acting)', 'Insuline dégludec (ultra-longue action)'], cat.diabetes, [tag.highAlert],
+    ['Background (basal) insulin once a day.', 'Insuline de base (basale) une fois par jour.'],
+    ['Ultra long-acting insulin: forms a reserve under the skin and is released slowly over more than 24 hours.', 'Insuline à ultra-longue action : forme une réserve sous la peau libérée lentement pendant plus de 24 heures.'],
+    ['Never IV, never mixed. Some pens come in two strengths: check the concentration.', 'Jamais IV, jamais mélangée. Certains stylos existent en deux concentrations : vérifier.'],
+    ['Hypoglycemia, injection site reactions.', 'Hypoglycémie, réactions au site d’injection.']),
+
+  drug('dapagliflozin', ['Dapagliflozin', 'Dapagliflozine'], cat.diabetes, [],
+    ['Type 2 diabetes; heart failure; chronic kidney disease.', 'Diabète de type 2; insuffisance cardiaque; insuffisance rénale chronique.'],
+    ['SGLT2 inhibitor: the kidneys release extra glucose, salt and water into the urine.', 'Inhibiteur du SGLT2 : les reins éliminent plus de glucose, de sel et d’eau dans l’urine.'],
+    ['Teach genital hygiene and hydration. Usually held when sick, fasting or before surgery (ketoacidosis risk).', 'Enseigner l’hygiène génitale et l’hydratation. Habituellement suspendu en cas de maladie, de jeûne ou avant une chirurgie (risque d’acidocétose).'],
+    ['Genital yeast infections, urinary infections, dehydration.', 'Infections génitales à levures, infections urinaires, déshydratation.']),
 ];

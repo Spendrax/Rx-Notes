@@ -58,4 +58,24 @@ export default [
     ['Don’t stop without the prescriber (stent clot risk). Report bleeding. Often held before surgery as ordered.',
       'Ne pas cesser sans le prescripteur (risque de caillot dans l’endoprothèse). Signaler les saignements. Souvent suspendu avant une chirurgie selon l’ordonnance.'],
     ['Bleeding, bruising.', 'Saignements, ecchymoses.']),
+
+  drug('dalteparin', ['Dalteparin', 'Daltéparine'], cat.anticoag, [tag.highAlert],
+    ['Prevent and treat DVT and PE; clots in cancer patients.', 'Prévenir et traiter la TVP et l’EP; caillots chez les patients atteints de cancer.'],
+    ['Low molecular weight heparin: works with antithrombin to block mostly factor Xa.', 'Héparine de faible poids moléculaire : agit avec l’antithrombine pour bloquer surtout le facteur Xa.'],
+    ['Subcut in the abdomen; don’t rub the site. Monitor platelets, bleeding and kidney function.', 'SC dans l’abdomen; ne pas frotter le site. Surveiller les plaquettes, les saignements et la fonction rénale.'],
+    ['Bleeding, bruising, low platelets.', 'Saignements, ecchymoses, thrombocytopénie.']),
+
+  drug('ticagrelor', ['Ticagrelor', 'Ticagrélor'], cat.anticoag, [],
+    ['Prevent clots after a heart attack or stent (with ASA).', 'Prévenir les caillots après un infarctus ou une endoprothèse (avec l’AAS).'],
+    ['Antiplatelet: reversibly blocks the P2Y12 receptor so platelets cannot stick together.', 'Antiplaquettaire : bloque de façon réversible le récepteur P2Y12, les plaquettes ne peuvent plus s’agréger.'],
+    ['Twice a day; don’t stop without the prescriber. Report bleeding. Shortness of breath is common and often mild.',
+      'Deux fois par jour; ne pas cesser sans le prescripteur. Signaler les saignements. L’essoufflement est fréquent et souvent léger.'],
+    ['Bleeding, shortness of breath.', 'Saignements, essoufflement.']),
+
+  drug('alteplase', ['Alteplase (tPA)', 'Altéplase (tPA)'], cat.anticoag, [tag.highAlert, tag.vitals],
+    ['Dissolve clots: ischemic stroke (within a short time window), massive PE, blocked catheters.', 'Dissoudre les caillots : AVC ischémique (dans un court délai), EP massive, cathéters bloqués.'],
+    ['Thrombolytic: turns plasminogen into plasmin, the enzyme that breaks down fibrin in clots.', 'Thrombolytique : transforme le plasminogène en plasmine, l’enzyme qui dégrade la fibrine des caillots.'],
+    ['Strict checklist before giving. Frequent neuro checks and vital signs; keep blood pressure under the set limit. No injections or punctures if avoidable. Watch for bleeding, especially in the brain.',
+      'Liste de vérification stricte avant. Évaluations neurologiques et signes vitaux fréquents; garder la pression sous la limite prescrite. Éviter les injections et ponctions. Surveiller les saignements, surtout cérébraux.'],
+    ['Bleeding (including brain bleeding), allergic reaction, angioedema.', 'Saignements (incluant cérébraux), réaction allergique, angiœdème.']),
 ];

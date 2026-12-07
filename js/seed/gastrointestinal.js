@@ -55,4 +55,34 @@ export default [
     ['Acts on opioid receptors in the gut wall (not the brain): slows gut movement so more water is absorbed.', 'Agit sur les récepteurs opioïdes de la paroi intestinale (pas le cerveau) : ralentit l’intestin, qui absorbe plus d’eau.'],
     ['Not for bloody diarrhea, fever or suspected C. difficile. Encourage fluids.', 'Pas en cas de diarrhée sanglante, de fièvre ou de C. difficile soupçonné. Encourager l’hydratation.'],
     ['Constipation, cramps.', 'Constipation, crampes.']),
+
+  drug('omeprazole', ['Omeprazole', 'Oméprazole'], cat.gi, [],
+    ['GERD, ulcers, H. pylori (with antibiotics).', 'RGO, ulcères, H. pylori (avec des antibiotiques).'],
+    ['Proton pump inhibitor: switches off the acid pumps in the stomach lining.', 'Inhibiteur de la pompe à protons : désactive les pompes à acide de la paroi de l’estomac.'],
+    ['Give 30–60 minutes before a meal. Don’t crush capsules. Long-term use: C. difficile, low magnesium, low B12.', 'Donner 30 à 60 minutes avant un repas. Ne pas écraser. Usage prolongé : C. difficile, hypomagnésémie, carence en B12.'],
+    ['Headache, diarrhea.', 'Céphalées, diarrhée.']),
+
+  drug('sucralfate', ['Sucralfate', 'Sucralfate'], cat.gi, [],
+    ['Stomach and duodenal ulcers.', 'Ulcères de l’estomac et du duodénum.'],
+    ['Forms a protective coating over the ulcer, like a bandage against acid.', 'Forme une couche protectrice sur l’ulcère, comme un pansement contre l’acide.'],
+    ['Give on an empty stomach. Separate other medications by 2 hours (it blocks their absorption).', 'Donner à jeun. Espacer les autres médicaments de 2 heures (bloque leur absorption).'],
+    ['Constipation.', 'Constipation.']),
+
+  drug('prochlorperazine', ['Prochlorperazine', 'Prochlorpérazine'], cat.gi, [tag.fallRisk],
+    ['Severe nausea and vomiting, vertigo.', 'Nausées et vomissements sévères, vertiges.'],
+    ['Blocks dopamine in the brain’s vomiting trigger zone.', 'Bloque la dopamine dans la zone du cerveau qui déclenche le vomissement.'],
+    ['Watch for abnormal movements and restlessness. Drowsiness: fall risk.', 'Surveiller les mouvements anormaux et l’agitation. Somnolence : risque de chute.'],
+    ['Drowsiness, movement disorders, low blood pressure.', 'Somnolence, troubles du mouvement, hypotension.']),
+
+  drug('bisacodyl', ['Bisacodyl', 'Bisacodyl'], cat.gi, [],
+    ['Constipation; bowel prep.', 'Constipation; préparation intestinale.'],
+    ['Stimulant laxative: makes the colon contract more.', 'Laxatif stimulant : fait contracter davantage le côlon.'],
+    ['Tablets: don’t crush or chew; not within 1 hour of milk or antacids. Suppository works in 15–60 minutes.', 'Comprimés : ne pas écraser ni mâcher; pas dans l’heure suivant du lait ou un antiacide. Le suppositoire agit en 15 à 60 minutes.'],
+    ['Cramps, diarrhea.', 'Crampes, diarrhée.']),
+
+  drug('docusate', ['Docusate', 'Docusate'], cat.gi, [],
+    ['Stool softener (to avoid straining).', 'Émollient des selles (pour éviter l’effort).'],
+    ['Lets water and fat mix into the stool so it is softer.', 'Permet à l’eau et aux graisses de pénétrer dans les selles, qui deviennent plus molles.'],
+    ['Weak effect alone; often not enough for opioid constipation. Encourage fluids.', 'Effet faible seul; souvent insuffisant pour la constipation due aux opioïdes. Encourager l’hydratation.'],
+    ['Rarely cramps.', 'Rarement des crampes.']),
 ];

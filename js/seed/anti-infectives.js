@@ -96,4 +96,53 @@ export default [
     ['Antiviral: once inside infected cells, it blocks the virus from copying its DNA.', 'Antiviral : une fois dans les cellules infectées, il empêche le virus de copier son ADN.'],
     ['Encourage fluids (protects the kidneys, especially IV). Start early in an outbreak.', 'Encourager l’hydratation (protège les reins, surtout IV). Commencer tôt lors d’une poussée.'],
     ['Nausea, headache, kidney injury (IV).', 'Nausées, céphalées, atteinte rénale (IV).']),
+
+  drug('cefazolin', ['Cefazolin', 'Céfazoline'], cat.infection, [],
+    ['Preventing infection during surgery; skin and bone infections.', 'Prévention des infections en chirurgie; infections de la peau et des os.'],
+    ['First-generation cephalosporin: blocks bacterial cell wall building.', 'Céphalosporine de 1re génération : bloque la construction de la paroi bactérienne.'],
+    ['Before surgery: given within the hour before the incision. Check allergies.', 'Avant une chirurgie : donnée dans l’heure précédant l’incision. Vérifier les allergies.'],
+    ['Pain at the injection site, rash, diarrhea.', 'Douleur au site d’injection, éruption cutanée, diarrhée.']),
+
+  drug('clindamycin', ['Clindamycin', 'Clindamycine'], cat.infection, [],
+    ['Skin, bone, dental and anaerobic infections; penicillin allergy.', 'Infections de la peau, des os, dentaires et anaérobies; allergie aux pénicillines.'],
+    ['Blocks bacterial ribosomes (50S), stopping protein production.', 'Bloque les ribosomes bactériens (50S) et arrête la production de protéines.'],
+    ['High risk of C. difficile: report watery or frequent diarrhea. Capsules with a full glass of water.', 'Risque élevé de C. difficile : signaler une diarrhée liquide ou fréquente. Capsules avec un grand verre d’eau.'],
+    ['Diarrhea (including C. difficile), nausea, rash.', 'Diarrhée (incluant C. difficile), nausées, éruption cutanée.']),
+
+  drug('clarithromycin', ['Clarithromycin', 'Clarithromycine'], cat.infection, [],
+    ['Respiratory infections; H. pylori (with other drugs).', 'Infections respiratoires; H. pylori (avec d’autres médicaments).'],
+    ['Macrolide: blocks bacterial ribosomes and protein production.', 'Macrolide : bloque les ribosomes bactériens et la production de protéines.'],
+    ['Many drug interactions (blocks liver enzyme CYP3A4): statins, colchicine, warfarin. QT prolongation.', 'Nombreuses interactions (bloque l’enzyme hépatique CYP3A4) : statines, colchicine, warfarine. Allongement du QT.'],
+    ['Metallic taste, nausea, diarrhea.', 'Goût métallique, nausées, diarrhée.']),
+
+  drug('levofloxacin', ['Levofloxacin', 'Lévofloxacine'], cat.infection, [],
+    ['Pneumonia, urinary and sinus infections.', 'Pneumonie, infections urinaires et sinusites.'],
+    ['Fluoroquinolone: blocks the enzymes bacteria need to copy their DNA.', 'Fluoroquinolone : bloque les enzymes dont les bactéries ont besoin pour copier leur ADN.'],
+    ['Separate from antacids, calcium and iron. Report tendon pain. Monitor glucose in diabetes.', 'Espacer des antiacides, du calcium et du fer. Signaler une douleur aux tendons. Surveiller la glycémie en diabète.'],
+    ['Nausea, tendon damage, blood glucose changes, confusion in older adults.', 'Nausées, atteinte des tendons, variations de la glycémie, confusion chez la personne âgée.']),
+
+  drug('meropenem', ['Meropenem', 'Méropénem'], cat.infection, [],
+    ['Very serious or resistant infections.', 'Infections très graves ou résistantes.'],
+    ['Carbapenem: very broad-spectrum drug that blocks bacterial cell wall building.', 'Carbapénème : médicament à très large spectre qui bloque la construction de la paroi bactérienne.'],
+    ['Check allergies. Lowers valproic acid levels a lot (seizure risk). Dose depends on kidney function.', 'Vérifier les allergies. Diminue beaucoup le taux d’acide valproïque (risque de convulsions). Dose selon la fonction rénale.'],
+    ['Diarrhea, rash, seizures (rare).', 'Diarrhée, éruption cutanée, convulsions (rares).']),
+
+  drug('oseltamivir', ['Oseltamivir', 'Oseltamivir'], cat.infection, [],
+    ['Influenza (treatment and prevention).', 'Influenza (traitement et prévention).'],
+    ['Neuraminidase inhibitor: stops new flu viruses from leaving infected cells, which limits the spread.', 'Inhibiteur de la neuraminidase : empêche les nouveaux virus de quitter les cellules infectées, ce qui limite la propagation.'],
+    ['Works best started within 48 hours of symptoms. Give with food.', 'Plus efficace si commencé dans les 48 heures suivant les symptômes. Donner avec de la nourriture.'],
+    ['Nausea, vomiting, headache.', 'Nausées, vomissements, céphalées.']),
+
+  drug('valacyclovir', ['Valacyclovir', 'Valacyclovir'], cat.infection, [],
+    ['Shingles, cold sores, genital herpes.', 'Zona, feux sauvages, herpès génital.'],
+    ['Turned into acyclovir by the body; blocks the virus from copying its DNA.', 'Transformé en acyclovir par le corps; empêche le virus de copier son ADN.'],
+    ['Start as early as possible. Encourage fluids. Dose depends on kidney function.', 'Commencer le plus tôt possible. Encourager l’hydratation. Dose selon la fonction rénale.'],
+    ['Headache, nausea.', 'Céphalées, nausées.']),
+
+  drug('nystatin', ['Nystatin', 'Nystatine'], cat.infection, [],
+    ['Thrush (mouth yeast infection), skin yeast infections.', 'Muguet (candidose buccale), infections cutanées à levures.'],
+    ['Antifungal: binds to the fungus membrane and makes holes in it.', 'Antifongique : se lie à la membrane du champignon et y fait des trous.'],
+    ['Mouth: swish as long as possible, then swallow. Remove dentures and clean them. Continue a few days after symptoms go away.',
+      'Bouche : garder en bouche le plus longtemps possible, puis avaler. Retirer et nettoyer les prothèses dentaires. Continuer quelques jours après la disparition des symptômes.'],
+    ['Nausea, diarrhea (rare).', 'Nausées, diarrhée (rares).']),
 ];

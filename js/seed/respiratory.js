@@ -31,4 +31,17 @@ export default [
     ['Blocks leukotriene receptors (leukotrienes cause airway swelling, mucus and narrowing).', 'Bloque les récepteurs des leucotriènes (qui causent enflure, mucus et rétrécissement des voies respiratoires).'],
     ['Give in the evening. Report mood changes, nightmares or suicidal thoughts.', 'Donner le soir. Signaler les changements d’humeur, les cauchemars ou les idées suicidaires.'],
     ['Headache, mood and sleep changes.', 'Céphalées, changements d’humeur et du sommeil.']),
+
+  drug('budesonide-formoterol', ['Budesonide-formoterol', 'Budésonide-formotérol'], cat.respiratory, [],
+    ['Asthma and COPD control; in some asthma plans also used as the reliever.', 'Contrôle de l’asthme et de la MPOC; dans certains plans d’asthme, sert aussi de soulagement.'],
+    ['Inhaled corticosteroid (calms inflammation) + long-acting beta-2 agonist that starts fast (opens the airways for about 12 hours).',
+      'Corticostéroïde inhalé (calme l’inflammation) + bêta-2 agoniste à longue action qui agit vite (ouvre les bronches environ 12 heures).'],
+    ['Follow the person’s written asthma plan. Rinse mouth and spit after use.', 'Suivre le plan d’action écrit de la personne. Rincer la bouche et cracher après usage.'],
+    ['Thrush, hoarse voice, tremor, fast heart rate.', 'Muguet, voix rauque, tremblements, tachycardie.']),
+
+  drug('salmeterol-fluticasone', ['Salmeterol-fluticasone', 'Salmétérol-fluticasone'], cat.respiratory, [],
+    ['Asthma and COPD maintenance.', 'Traitement d’entretien de l’asthme et de la MPOC.'],
+    ['Inhaled corticosteroid + long-acting beta-2 agonist (keeps airways open about 12 hours).', 'Corticostéroïde inhalé + bêta-2 agoniste à longue action (garde les bronches ouvertes environ 12 heures).'],
+    ['Not a rescue inhaler (slow start). Rinse mouth and spit after use.', 'Pas une pompe de secours (début lent). Rincer la bouche et cracher après usage.'],
+    ['Thrush, hoarse voice, headache.', 'Muguet, voix rauque, céphalées.']),
 ];

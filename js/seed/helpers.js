@@ -29,7 +29,7 @@ export const cat = {
   hormones: both(['Hormones and corticosteroids', 'Hormones et corticostéroïdes']),
   gi: both(['Gastrointestinal', 'Gastro-intestinaux']),
   cns: both(['Mental health and nervous system', 'Santé mentale et système nerveux']),
-  electrolytes: both(['Electrolytes', 'Électrolytes']),
+  electrolytes: both(['Electrolytes and IV fluids', 'Électrolytes et solutés']),
   emergency: both(['Antidotes and emergency', 'Antidotes et urgence']),
   other: both(['Other', 'Autres']),
 };
