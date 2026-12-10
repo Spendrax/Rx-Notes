@@ -16,7 +16,7 @@
     <div class="actions">
       <button id="install" type="button" data-i18n="install" hidden></button>
       <button id="lang-toggle" type="button">FR</button>
-      <button id="theme-toggle" type="button" data-i18n-label="toggleTheme">🌙</button>
+      <button id="theme-button" type="button" data-i18n-label="themes">🎨</button>
     </div>
   </header>
 
@@ -58,6 +58,20 @@
         <button value="save" class="primary" data-i18n="save"></button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Colours -->
+  <dialog id="themes">
+    <h2 data-i18n="themeTitle"></h2>
+    <h3 data-i18n="presetsHeading"></h3>
+    <div id="theme-presets" class="theme-presets"></div>
+    <h3 data-i18n="customHeading"></h3>
+    <div id="theme-colors"></div>
+    <p id="contrast-warning" class="contrast-warning" data-i18n="lowContrast" hidden></p>
+    <div class="dialog-actions">
+      <button id="theme-reset" type="button" data-i18n="reset"></button>
+      <button id="theme-close" type="button" class="primary" data-i18n="close"></button>
+    </div>
   </dialog>
 
   <!-- Flashcards -->

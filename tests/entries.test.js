@@ -68,3 +68,13 @@ test('protocols: search reaches every field, import keeps protocol fields only',
   assert.equal(cleaned.reference, 'PRO-12, 2025');
   assert.equal(cleaned.hack, undefined);
 });
+
+test('themes: contrast check and colour cleaning', async () => {
+  const { contrast, isLowContrast, cleanColors, presets, matchingPreset } = await import('../js/themes.js');
+  assert.equal(Math.round(contrast('#000000', '#ffffff')), 21);
+  presets.forEach(preset => assert.ok(!isLowContrast(preset.colors), `${preset.id} has low contrast`));
+  assert.ok(isLowContrast({ ...presets[0].colors, text: '#111111' }));
+  assert.equal(cleanColors({ paper: 'red', text: '#ABCDEF' }).text, '#abcdef');
+  assert.equal(cleanColors({ paper: 'red' }).paper, presets[0].colors.paper);
+  assert.equal(matchingPreset(presets[2].colors), presets[2]);
+});

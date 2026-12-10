@@ -1,5 +1,5 @@
-/* Look based on a handwritten study note: black grid paper, handwritten font,
-   white text, pink highlights, yellow key notes, red complications. */
+/* Look based on a handwritten study note: grid paper, handwritten font,
+   coloured highlights. Colours can be changed by the student (js/themes.js). */
 
 @font-face {
   font-family: 'Patrick Hand';
@@ -14,35 +14,23 @@
   font-display: swap;
 }
 
-/* Dark: the look of the picture (default) */
-:root, [data-theme="dark"] {
-  --paper: #050505;
-  --grid: #1f1f1f;
-  --panel: rgb(5 5 5 / 0.85);
-  --text: #f7f7f7;
-  --muted: #b9b9b9;
-  --border: #3a3a3a;
-  --pink: #f58fd8;
-  --yellow: #ffe45c;
-  --red: #ff5a67;
-  --pill: #f8d9f5;
+/* Colours. A theme sets only the first 5 (see js/themes.js);
+   the other shades are mixed from them, so any custom colours still look right.
+   Default = the neon study-note look. */
+:root {
+  --paper: #050505;   /* background */
+  --text: #f7f7f7;    /* main text, "Used for" */
+  --accent: #f58fd8;  /* titles, underlines, buttons, mechanism of action */
+  --notes: #ffe45c;   /* nursing considerations, boxed notes */
+  --alert: #ff5a67;   /* side effects, complications, delete */
+
+  --grid: color-mix(in srgb, var(--text) 12%, var(--paper));
+  --panel: color-mix(in srgb, var(--paper) 85%, transparent);
+  --muted: color-mix(in srgb, var(--text) 70%, var(--paper));
+  --border: color-mix(in srgb, var(--text) 22%, var(--paper));
+  --pill: color-mix(in srgb, var(--accent) 25%, white);
   --pill-text: #241422;
   --font: 'Patrick Hand', 'Comic Sans MS', cursive;
-}
-
-/* Light: same note style on white grid paper */
-[data-theme="light"] {
-  --paper: #fdfcfb;
-  --grid: #e7e4e4;
-  --panel: rgb(255 255 255 / 0.85);
-  --text: #1d1a1c;
-  --muted: #5e5a5c;
-  --border: #d6d0d3;
-  --pink: #c2338f;
-  --yellow: #8f6a00;
-  --red: #c81e32;
-  --pill: #f8d9f5;
-  --pill-text: #241422;
 }
 
 * { box-sizing: border-box; }
@@ -83,7 +71,7 @@ body {
   margin: 0;
   font-size: 2rem;
   font-weight: 400;
-  text-decoration: underline var(--pink) 4px;
+  text-decoration: underline var(--accent) 4px;
   text-underline-offset: 6px;
 }
 /* Pink "sparkle" dashes on each side of the title, like the note's heading */
@@ -96,7 +84,7 @@ body {
   vertical-align: middle;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M4 4l16 5M3 13h20M4 22l16-5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M4 4l16 5M3 13h20M4 22l16-5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  background: var(--pink);
+  background: var(--accent);
 }
 .topbar h1::after { transform: scaleX(-1); }
 
@@ -118,9 +106,9 @@ main { max-width: 760px; margin: 0 auto; padding: 1rem; }
 .disclaimer {
   margin-top: 0;
   padding: 0.5rem 0.8rem;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--notes);
   border-radius: 6px;
-  color: var(--yellow);
+  color: var(--notes);
   background: var(--panel);
 }
 
@@ -139,11 +127,11 @@ button, input, select, textarea {
   padding: 0.35rem 0.9rem;
 }
 textarea { border-radius: 14px; }
-input:focus, select:focus, textarea:focus { border-color: var(--pink); }
-button { cursor: pointer; border-color: var(--pink); color: var(--pink); }
-button.primary { background: var(--pill); color: var(--pill-text); border-color: var(--pink); }
-button.danger { color: var(--red); border-color: var(--red); }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+button { cursor: pointer; border-color: var(--accent); color: var(--accent); }
+button.primary { background: var(--pill); color: var(--pill-text); border-color: var(--accent); }
+button.danger { color: var(--alert); border-color: var(--alert); }
+:focus-visible { outline: 3px solid var(--notes); outline-offset: 2px; }
 
 .count { color: var(--muted); margin: 0.4rem 0; }
 
@@ -153,7 +141,7 @@ button.danger { color: var(--red); border-color: var(--red); }
   margin: 1.4rem 0 0.4rem;
   font-size: 1.8rem;
   font-weight: 400;
-  color: var(--pink);
+  color: var(--accent);
 }
 
 .entry {
@@ -166,7 +154,7 @@ button.danger { color: var(--red); border-color: var(--red); }
 .entry summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .entry .name {
   font-size: 1.5rem;
-  text-decoration: underline var(--pink) 3px;
+  text-decoration: underline var(--accent) 3px;
   text-underline-offset: 4px;
 }
 .entry .brands { color: var(--muted); font-size: 1rem; }
@@ -177,30 +165,30 @@ button.danger { color: var(--red); border-color: var(--red); }
 
 /* Each section keeps one colour, as in the note */
 .use { color: var(--text); }
-.mechanism { color: var(--pink); }
-.nursing { color: var(--yellow); }
-.side-effects { color: var(--red); }
+.mechanism { color: var(--accent); }
+.nursing { color: var(--notes); }
+.side-effects { color: var(--alert); }
 
 /* Category = soft pink pill, like "Acides aminés" */
 .cat {
   background: var(--pill);
   color: var(--pill-text);
-  border: 2px solid var(--pink);
+  border: 2px solid var(--accent);
   border-radius: 999px;
   padding: 0 0.7rem;
   font-size: 1rem;
 }
 .badge {
-  border: 2px solid var(--yellow);
-  color: var(--yellow);
+  border: 2px solid var(--notes);
+  color: var(--notes);
   border-radius: 4px;
   padding: 0 0.4rem;
   font-size: 0.95rem;
 }
 .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.8rem !important; }
 .tag {
-  border: 2px solid var(--pink);
-  color: var(--pink);
+  border: 2px solid var(--accent);
+  color: var(--accent);
   border-radius: 999px;
   padding: 0 0.6rem;
   font-size: 0.95rem;
@@ -212,7 +200,7 @@ button.danger { color: var(--red); border-color: var(--red); }
 
 dialog {
   width: min(560px, 94vw);
-  border: 2px solid var(--pink);
+  border: 2px solid var(--accent);
   border-radius: 16px;
   background-color: var(--paper);
   background-image:
@@ -223,7 +211,7 @@ dialog {
   padding: 1.2rem;
 }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
-dialog h2 { margin-top: 0; font-weight: 400; text-decoration: underline var(--pink) 3px; text-underline-offset: 5px; }
+dialog h2 { margin-top: 0; font-weight: 400; text-decoration: underline var(--accent) 3px; text-underline-offset: 5px; }
 dialog label { display: block; margin-bottom: 0.7rem; }
 dialog label span { display: block; color: var(--muted); }
 dialog input, dialog textarea { width: 100%; }
@@ -236,8 +224,22 @@ dialog input, dialog textarea { width: 100%; }
   font-weight: 400;
   text-align: center;
   margin: 1.5rem 0;
-  text-decoration: underline var(--pink) 4px;
+  text-decoration: underline var(--accent) 4px;
   text-underline-offset: 6px;
 }
 .flashcard .answer p { margin: 0.4rem 0; }
 .card-done { text-align: center; font-size: 1.5rem; padding: 2rem 0; }
+
+/* ---------- Colour picker ---------- */
+
+.theme-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
+.theme-preset {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem;
+  border-radius: 12px; padding: 0.5rem 0.7rem; text-align: left;
+}
+.theme-preset[aria-pressed="true"] { outline: 3px solid var(--notes); }
+.swatches { display: flex; gap: 4px; }
+.swatches span { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgb(128 128 128 / 0.6); }
+.color-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.5rem; }
+.color-row input[type="color"] { width: 3rem; height: 2.2rem; padding: 0.1rem; border-radius: 8px; flex: none; }
+.contrast-warning { color: var(--alert); margin: 0.5rem 0 0; }

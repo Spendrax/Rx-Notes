@@ -1,4 +1,4 @@
-// Main screen: tabs (medications / protocols), list, search, filters, tools, language and theme.
+// Main screen: tabs (medications / protocols), list, search, filters, tools, language.
 // What each tab contains is described in kinds.js.
 import { el, $ } from './dom.js';
 import { t, getLang, setLang, applyStrings } from './i18n.js';
@@ -9,6 +9,7 @@ import { openEditor } from './editor.js';
 import { openFlashcards } from './flashcards.js';
 import { exportEntries, readImportFile } from './transfer.js';
 import { setupInstallButton } from './install.js';
+import { setupThemePicker } from './theme-picker.js';
 
 const TAB_KEY = 'rxnotes.tab';
 let current = kinds[localStorage.getItem(TAB_KEY)] ? localStorage.getItem(TAB_KEY) : 'meds';
@@ -119,7 +120,7 @@ $('import-file').addEventListener('change', async event => {
   }
 });
 
-/* ---------- Language and theme ---------- */
+/* ---------- Language ---------- */
 
 function refreshLanguage() {
   applyStrings();
@@ -134,22 +135,13 @@ $('lang-toggle').addEventListener('click', () => {
   render();
 });
 
-const THEME_KEY = 'rxnotes.theme';
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  $('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
-  localStorage.setItem(THEME_KEY, theme);
-}
-setTheme(localStorage.getItem(THEME_KEY) || 'dark');
-$('theme-toggle').addEventListener('click', () =>
-  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-
 /* ---------- Start ---------- */
 
 Object.entries(kinds).forEach(([id, k]) => saveEntries(k.storageKey, lists[id]));
 refreshLanguage();
 render();
 setupInstallButton();
+setupThemePicker();
 
 // Offline support (needs https, e.g. GitHub Pages, or localhost).
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

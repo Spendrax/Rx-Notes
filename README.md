@@ -8,14 +8,14 @@ Rx Notes is a small bilingual (English / French) study app for nursing students.
 
 - **Two tabs: Medications and Protocols.** The Protocols tab is for facility protocols (*protocoles d’établissement*, e.g. Hôpital régional de Saint-Jérôme, Hôpital de Saint-Eustache): protocol name, number and version date, facility, indications, contraindications, preparation and equipment, steps, monitoring, complications. It starts empty because these protocols are internal documents: each student enters the ones from their own facility. Filter by facility, search every field, study with flashcards, export/import to share with classmates.
 - **257 starter medications** in 12 drug classes, in English and French: generic name, Canadian brand names, what it’s used for, **mechanism of action**, nursing considerations and side effects
-- **Handwritten study-note look**: black grid paper, pink highlights, yellow key notes, red side effects (light version too)
+- **Handwritten study-note look** with **custom colours**: the 🎨 button offers 7 ready-made themes (Neon, White paper, Mint, Ocean, Sunset, Lavender, Forest) or lets you pick each colour (background, text, accent, notes, alerts). It warns when a choice makes text hard to read.
 
 - **Search bar**: instant, ignores accents (`heparine` finds *Héparine*) and finds brand names (`lasix` finds *Furosemide*)
 - **Categories, tags and A–Z list** with letter headings
 - **Add, edit, delete** your own entries, with the same fields
 - **Flashcards** for whatever is shown (search + filters apply): “Got it” or “Study again”
 - **Export / import** a `.json` file to share a list with classmates (imports are checked; same entries get updated, not duplicated)
-- **English / French** toggle, **dark mode**
+- **English / French** toggle
 - **Works offline**, with an **Install** button to add it to the phone or computer like an app (on iPhone/iPad, the button shows the Safari steps)
 
 Data is saved in the browser on each device (localStorage). Nothing is sent to a server. Use Export to back it up or move it to another device.
@@ -41,7 +41,9 @@ npm test           # checks search, filters, import and merge
 | File | What it does |
 |------|--------------|
 | `index.html` | Page layout and the two pop-ups (edit form, flashcards) |
-| `css/styles.css` | Look (colours of each section, grid paper), light and dark themes |
+| `css/styles.css` | Look (colours of each section, grid paper). Only 5 base colours; the other shades are mixed from them |
+| `js/themes.js` | The ready-made themes and the readability (contrast) check |
+| `js/theme-picker.js` | The 🎨 colour window |
 | `fonts/` | Patrick Hand handwritten font (free, SIL Open Font License), stored in the app so it works offline |
 | `js/kinds.js` | Describes the two tabs (Medications, Protocols): their fields, labels and colours. Add a field here and the list, form and flashcards follow |
 | `js/app.js` | Main screen: tabs, list, search, filters, tools, language, theme |
